@@ -352,9 +352,7 @@ export class IPv4Context extends Context<4> {
    * @returns The next IPv4 context.
    */
   next(submask: string): IPv4Context;
-  next(
-    arg?: IPv4Submask | Uint8Array | number[] | string | number,
-  ): IPv4Context {
+  next(arg?: IPv4SubmaskContainer): IPv4Context {
     return next(
       4,
       IPv4Context,
@@ -568,9 +566,7 @@ export class IPv6Context extends Context<6> {
    * @returns The previous IPv6 context.
    */
   prev(submask: number[] | Uint16Array): IPv6Context;
-  prev(
-    arg?: string | number | number[] | Uint16Array | IPv6Submask,
-  ): IPv6Context {
+  prev(arg?: IPv6SubmaskContainer): IPv6Context {
     return prev(
       6,
       IPv6Context,
