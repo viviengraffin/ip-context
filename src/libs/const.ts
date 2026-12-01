@@ -27,7 +27,7 @@ export const ADDRESS_VERSIONS = {
     bitsByItem: 16,
     itemMax: 65535,
     totalBits: 128,
-    uintLimit: (1n << 128n) - 1n,
+    uintLimit: 340_282_366_920_938_463_463_374_607_431_768_211_455n,
     arrayConstructor: Uint16Array,
     numberConstructor: BigInt,
   },
