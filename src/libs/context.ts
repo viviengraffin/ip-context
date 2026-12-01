@@ -3,7 +3,6 @@ import { and, andUint, notUint, orUint } from "./functions/operation.ts";
 import {
   createAddress,
   createAddressFromUint,
-  getAddressFromAddressContainers,
   hasCidrInString,
 } from "./functions/common.ts";
 import { toUint } from "./functions/uint.ts";
@@ -25,14 +24,22 @@ import type { NumberTypes } from "./types/common.ts";
 import { ADDRESS_VERSIONS } from "./const.ts";
 import { memoize } from "./decorators/memoize.ts";
 import { next, prev } from "./functions/buildContexts.ts";
-import { getIPv4Submask, getIPv6Submask } from "./functions/containers.ts";
+import {
+  getIPv4Address,
+  getIPv4Submask,
+  getIPv6Address,
+  getIPv6Submask,
+} from "./functions/containers.ts";
 import { generateSubmaskFromHosts } from "./submask/functions.ts";
 import {
   nextAddressInContext,
   prevAddressInContext,
 } from "./functions/buildAddresses.ts";
 import type {
+  AddressContainerForVersion,
+  IPv4AddressContainer,
   IPv4SubmaskContainer,
+  IPv6AddressContainer,
   IPv6SubmaskContainer,
 } from "./types/containers.ts";
 
@@ -186,15 +193,15 @@ export abstract class Context<Version extends AddressVersions> {
    * @param address - Address to check (as Address or string)
    * @returns {boolean} True if the address is an available host, false otherwise
    */
-  isHost(address: IPAddressTypeForVersion<Version> | string): boolean {
-    address = getAddressFromAddressContainers(
-      this.address.version,
-      address,
-    ) as IPAddressTypeForVersion<Version>;
+  isHost(address: AddressContainerForVersion<Version>): boolean {
+    const cAddress =
+      this.address.version === 4
+        ? getIPv4Address(address as IPv4AddressContainer)
+        : getIPv6Address(address as IPv6AddressContainer);
 
     return (
-      address.toUint() >= this.firstHost.toUint() &&
-      address.toUint() <= this.lastHost.toUint()
+      cAddress.toUint() >= this.firstHost.toUint() &&
+      cAddress.toUint() <= this.lastHost.toUint()
     );
   }
 
@@ -203,15 +210,16 @@ export abstract class Context<Version extends AddressVersions> {
    * @param address - Address to check (as Address or string)
    * @returns {boolean} True if the address is included in this subnet, false otherwise
    */
-  includes(address: IPAddressTypeForVersion<Version> | string): boolean {
+  includes(address: AddressContainerForVersion<Version>): boolean {
     const { arrayLength } = ADDRESS_VERSIONS[this.address.version];
-    address = getAddressFromAddressContainers(
-      this.address.version,
-      address,
-    ) as IPAddressTypeForVersion<Version>;
+    const cAddress =
+      this.address.version === 4
+        ? getIPv4Address(address as IPv4AddressContainer)
+        : getIPv6Address(address as IPv6AddressContainer);
+
     for (let i = 0; i < arrayLength; i++) {
       if (
-        andUint(address.array[i], this.submask.array[i]) !==
+        andUint(cAddress.array[i], this.submask.array[i]) !==
         this.network.array[i]
       ) {
         return false;

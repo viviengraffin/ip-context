@@ -24,3 +24,9 @@ export type IPv4SubmaskContainer = Container<4, true>;
 export type IPv6AddressContainer = Container<6, false>;
 
 export type IPv6SubmaskContainer = Container<6, true>;
+
+export type SubmaskContainerForVersion<Version extends AddressVersions> =
+  Version extends 4 ? IPv4SubmaskContainer : IPv6SubmaskContainer;
+
+export type AddressContainerForVersion<Version extends AddressVersions> =
+  Version extends 4 ? IPv4AddressContainer : IPv6AddressContainer;

@@ -3,7 +3,6 @@ import { IPv6Context } from "../context.ts";
 import { IncorrectAddressError } from "../error.ts";
 import {
   getIPv6AddressStringType,
-  isCorrectAddress,
   verifyZoneId,
 } from "../functions/check.ts";
 import { addressEquals } from "../functions/common.ts";
