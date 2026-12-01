@@ -31,6 +31,10 @@ import {
   nextAddressInContext,
   prevAddressInContext,
 } from "./functions/buildAddresses.ts";
+import type {
+  IPv4SubmaskContainer,
+  IPv6SubmaskContainer,
+} from "./types/containers.ts";
 
 /**
  * Calculates the last address of a subnet given an address and a submask.
@@ -425,9 +429,7 @@ export class IPv4Context extends Context<4> {
    * @returns The previous IPv4 context.
    */
   prev(submask: number[] | Uint8Array): IPv4Context;
-  prev(
-    arg?: IPv4Submask | Uint8Array | number[] | string | number,
-  ): IPv4Context {
+  prev(arg?: IPv4SubmaskContainer): IPv4Context {
     return prev(
       4,
       IPv4Context,
@@ -503,9 +505,7 @@ export class IPv6Context extends Context<6> {
    * @returns The next IPv6 context.
    */
   next(submask: number[] | Uint16Array): IPv6Context;
-  next(
-    arg?: string | number | number[] | Uint16Array | IPv6Submask,
-  ): IPv6Context {
+  next(arg?: IPv6SubmaskContainer): IPv6Context {
     return next(
       6,
       IPv6Context,

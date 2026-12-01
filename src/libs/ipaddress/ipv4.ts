@@ -1,7 +1,6 @@
 import { IPAddress } from "./ipaddress.ts";
 import { IPv4Context } from "../context.ts";
 import { IncorrectAddressError } from "../error.ts";
-import { isCorrectAddress } from "../functions/check.ts";
 import { addressEquals } from "../functions/common.ts";
 import {
   binaryStringToUint,
@@ -28,6 +27,11 @@ import type {
 import type { IPv6Address } from "./ipv6.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { next, prev } from "../functions/buildAddresses.ts";
+import type {
+  IPv4AddressContainer,
+  IPv4SubmaskContainer,
+} from "../types/containers.ts";
+import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
 
 /**
  * Class representing an IPv4 address.
@@ -71,12 +75,13 @@ export class IPv4Address extends IPAddress<4> {
    * @param address - Address to validate (as array or string)
    * @returns {boolean} True if valid, false otherwise
    */
-  static override isValidAddress(address: number[] | string): boolean {
-    if (typeof address === "string") {
-      address = address.split(".").map(Number);
+  static override isValidAddress(address: IPv4AddressContainer): boolean {
+    try {
+      getIPv4Address(address);
+      return true;
+    } catch {
+      return false;
     }
-
-    return isCorrectAddress(4, address).valid;
   }
 
   /**
@@ -354,19 +359,9 @@ export class IPv4Address extends IPAddress<4> {
    * ```
    */
   override createContextWithSubmask(
-    submask: string | number | Uint8Array,
+    submask: IPv4SubmaskContainer,
   ): IPv4Context {
-    let cSubmask: IPv4Submask;
-    switch (typeof submask) {
-      case "string":
-        cSubmask = IPv4Submask.fromString(submask);
-        break;
-      case "number":
-        cSubmask = IPv4Submask.fromCidr(submask);
-        break;
-      default:
-        cSubmask = new IPv4Submask(submask);
-    }
+    const cSubmask = getIPv4Submask(submask);
 
     return new IPv4Context(this, cSubmask);
   }

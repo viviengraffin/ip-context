@@ -30,6 +30,11 @@ import type { TunnelingModes } from "../types/tunneling.ts";
 import type { IPv4Address } from "./ipv4.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { next, prev } from "../functions/buildAddresses.ts";
+import type {
+  IPv6AddressContainer,
+  IPv6SubmaskContainer,
+} from "../types/containers.ts";
+import { getIPv6Address, getIPv6Submask } from "../functions/containers.ts";
 
 /**
  * Class representing an IPv6 address.
@@ -140,16 +145,13 @@ export class IPv6Address extends IPAddress<6> {
    * @param address - Address to validate (as array or string)
    * @returns {boolean} True if valid, false otherwise
    */
-  static override isValidAddress(address: number[] | string): boolean {
-    if (typeof address === "string") {
-      try {
-        address = parseIPv6Address(address, true);
-      } catch (_e) {
-        return false;
-      }
+  static override isValidAddress(address: IPv6AddressContainer): boolean {
+    try {
+      getIPv6Address(address);
+      return true;
+    } catch {
+      return false;
     }
-
-    return isCorrectAddress(6, address).valid;
   }
 
   /**
@@ -538,19 +540,9 @@ export class IPv6Address extends IPAddress<6> {
    * ```
    */
   override createContextWithSubmask(
-    submask: string | number | Uint16Array,
+    submask: IPv6SubmaskContainer,
   ): IPv6Context {
-    let cSubmask: IPv6Submask;
-    switch (typeof submask) {
-      case "string":
-        cSubmask = IPv6Submask.fromString(submask);
-        break;
-      case "number":
-        cSubmask = IPv6Submask.fromCidr(submask);
-        break;
-      default:
-        cSubmask = new IPv6Submask(submask);
-    }
+    const cSubmask = getIPv6Submask(submask);
 
     return new IPv6Context(this, cSubmask);
   }

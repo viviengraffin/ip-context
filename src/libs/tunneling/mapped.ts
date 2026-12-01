@@ -44,7 +44,8 @@ export class Mapped implements TunnelingMode {
   }
 
   static isValidString(string: string): boolean {
-    return string.toLowerCase().startsWith("::ffff:");
+    const lc = string.toLowerCase();
+    return lc.startsWith("::ffff:") && lc.includes(".");
   }
 
   static toString(ipv6: IPv6Address): string {

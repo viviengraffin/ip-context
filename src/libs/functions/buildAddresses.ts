@@ -85,14 +85,14 @@ export function buildFromWildcard<Version extends AddressVersions>(
   submaskConstructor: Version extends 4
     ? typeof IPv4Submask
     : typeof IPv6Submask,
-  wildcard: Version extends 4 ? Uint8Array : Uint16Array,
+  wildcard: IPAddressTypeForVersion<Version>,
 ): SubmaskTypeForVersion<Version> {
   const { arrayLength, arrayConstructor } = ADDRESS_VERSIONS[version];
 
   const submaskArray = new arrayConstructor(arrayLength);
 
   for (let i = 0; i < arrayLength; i++) {
-    submaskArray[i] = notUint(wildcard[i]);
+    submaskArray[i] = notUint(wildcard.array[i]);
   }
 
   return new submaskConstructor(

@@ -57,4 +57,6 @@ export type {
   Valid,
 } from "./libs/types/index.ts";
 
+export type * from "./libs/types/containers.ts";
+
 export { isIPv4, isIPv6 } from "./libs/functions/checkVersion.ts";

@@ -149,7 +149,7 @@ export function getIPv6AddressStringType(
   if (lc.endsWith(".ip6.arpa")) {
     return "ip6.arpa";
   }
-  if (lc.startsWith("::ffff:")) {
+  if (lc.startsWith("::ffff:") && lc.includes(".")) {
     return "mapped";
   }
   if (address.includes(":")) {

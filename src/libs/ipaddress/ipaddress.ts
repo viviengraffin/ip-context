@@ -7,6 +7,7 @@ import type {
   ContextTypeForVersion,
   NumberTypeForVersion,
 } from "../types/address.ts";
+import type { Container } from "../types/containers.ts";
 import type {
   AddressOtherProperties,
   AllAddressKnownProperties,
@@ -56,7 +57,7 @@ export abstract class IPAddress<
    * @returns {Context} New network context instance
    */
   abstract createContextWithSubmask(
-    submask: AddressArrayForVersion<Version> | string | number,
+    submask: Container<Version, true>,
   ): ContextTypeForVersion<Version>;
 
   /**

@@ -20,6 +20,8 @@ import {
 import { Submask } from "./submask.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { buildFromWildcard } from "../functions/buildAddresses.ts";
+import { getIPv4Address } from "../functions/containers.ts";
+import type { IPv4AddressContainer } from "../types/containers.ts";
 
 /**
  * Class representing an IPv4 submask.
@@ -120,8 +122,8 @@ export class IPv4Submask extends Submask<4> {
     return this.fromUint(hexStringToUint(4, hexString));
   }
 
-  static fromWildcard(wildcard: string): IPv4Submask {
-    return buildFromWildcard(4, IPv4Submask, parseIPv4Address(wildcard));
+  static fromWildcard(wildcard: IPv4AddressContainer): IPv4Submask {
+    return buildFromWildcard(4, IPv4Submask, getIPv4Address(wildcard));
   }
 
   /**
