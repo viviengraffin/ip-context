@@ -16,8 +16,8 @@ import type {
   IPv4AddressContainer,
   IPv4SubmaskContainer,
   IPv6AddressContainer,
-  IPv6SubmaskContainer
-} from "./types/containers.ts"
+  IPv6SubmaskContainer,
+} from "./types/containers.ts";
 
 /**
  * Abstract class representing an IP address (IPv4 or IPv6).
@@ -49,7 +49,13 @@ export abstract class Address<
    * @returns {boolean} True if valid, false otherwise
    * @throws {Error} If not implemented by child class
    */
-  static isValidAddress(_address: IPv4SubmaskContainer | IPv6SubmaskContainer | IPv4AddressContainer | IPv6AddressContainer): boolean {
+  static isValidAddress(
+    _address:
+      | IPv4SubmaskContainer
+      | IPv6SubmaskContainer
+      | IPv4AddressContainer
+      | IPv6AddressContainer,
+  ): boolean {
     throw new NonImplementedStaticMethodError();
   }
 

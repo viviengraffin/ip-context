@@ -1,5 +1,4 @@
 import { IPv4_CLASS_TO_SUBMASK } from "../const.ts";
-import { isCorrectSubmask } from "../functions/check.ts";
 import { addressEquals } from "../functions/common.ts";
 import {
   binaryStringToUint,
@@ -21,7 +20,10 @@ import { Submask } from "./submask.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { buildFromWildcard } from "../functions/buildAddresses.ts";
 import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
-import type { IPv4AddressContainer, IPv4SubmaskContainer } from "../types/containers.ts";
+import type {
+  IPv4AddressContainer,
+  IPv4SubmaskContainer,
+} from "../types/containers.ts";
 
 /**
  * Class representing an IPv4 submask.
@@ -136,8 +138,7 @@ export class IPv4Submask extends Submask<4> {
     try {
       getIPv4Submask(submask);
       return true;
-    }
-    catch {
+    } catch {
       return false;
     }
   }

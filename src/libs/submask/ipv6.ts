@@ -1,4 +1,3 @@
-import { isCorrectSubmask } from "../functions/check.ts";
 import { addressEquals } from "../functions/common.ts";
 import {
   binaryStringToUint,
@@ -20,7 +19,10 @@ import {
 import { Submask } from "./submask.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { buildFromWildcard } from "../functions/buildAddresses.ts";
-import type { IPv6AddressContainer, IPv6SubmaskContainer } from "../types/containers.ts";
+import type {
+  IPv6AddressContainer,
+  IPv6SubmaskContainer,
+} from "../types/containers.ts";
 import { getIPv6Address, getIPv6Submask } from "../functions/containers.ts";
 
 /**
@@ -130,8 +132,7 @@ export class IPv6Submask extends Submask<6> {
     try {
       getIPv6Submask(submask);
       return true;
-    }
-    catch {
+    } catch {
       return false;
     }
   }

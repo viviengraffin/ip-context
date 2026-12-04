@@ -1,7 +1,7 @@
 import { IPAddress } from "./ipaddress.ts";
 import { IPv4Context } from "../context.ts";
 import { IncorrectAddressError } from "../error.ts";
-import { addressEquals } from "../functions/common.ts";
+import { addressEquals, reverse } from "../functions/common.ts";
 import {
   binaryStringToUint,
   hexStringToUint,
@@ -71,22 +71,17 @@ export class IPv4Address extends IPAddress<4> {
 
   /**
    * Create an IPv4Address from a in-addr.arpa representation
-   * 
+   *
    * @param string in-addr.arpa representation of the IPv4 address
    * @returns {IPv4Address} New IPv4Address instance
    */
   static fromInAddrArpaString(string: string): IPv4Address {
     const lc = string.toLowerCase();
-    if(!lc.endsWith(".in-addr.arpa")) {
+    if (!lc.endsWith(".in-addr.arpa")) {
       throw new Error();
     }
-    const parsed = parseIPv4Address(string.substring(0,lc.length-13));
-    const array = new Uint8Array(4);
-    let index=0;
-    
-    for(let i=3;i>=0;i--) {
-      array[index++]=parsed[i];
-    }
+    const parsed = parseIPv4Address(string.substring(0, lc.length - 13));
+    const array = reverse(4, parsed);
 
     return new IPv4Address(array);
   }
@@ -453,21 +448,15 @@ export class IPv4Address extends IPAddress<4> {
     return "::ffff:" + this.toString();
   }
 
-
   /**
    * Get the .in-addr.arpa representation
-   * 
+   *
    * @returns {string} .in-addr.arpa representation
    */
   @memoize()
   toInAddrArpaString(): string {
-    const res=new Uint8Array(4);
-    let index=0;
+    const res = reverse(4, this.array);
 
-    for(let i=3;i>=0;i--) {
-      res[index++]=this.array[i];
-    }
-    
     return `${res.join(".")}.in-addr.arpa`;
   }
 

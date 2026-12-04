@@ -1,7 +1,6 @@
 import { ADDRESS_VERSIONS } from "../const.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
 import { isCorrectAddress } from "./check.ts";
-import type { Address } from "../address.ts";
 import type {
   AddressArrayForVersion,
   AddressArrays,
@@ -114,12 +113,17 @@ export function addressEquals<T extends AddressVersions>(
   return true;
 }
 
-export function getAddressFromAddressContainers(
-  version: AddressVersions,
-  address: string | Address,
-): Address {
-  if (typeof address === "string") {
-    return createAddressFromString(version, address);
+export function reverse<Version extends AddressVersions>(
+  version: Version,
+  array: AddressArrayForVersion<Version>,
+): AddressArrayForVersion<Version> {
+  const { arrayConstructor, arrayLength } = ADDRESS_VERSIONS[version];
+  const res = new arrayConstructor(arrayLength);
+  let index = 0;
+
+  for (let i = arrayLength - 1; i >= 0; i--) {
+    res[index++] = array[i];
   }
-  return address;
+
+  return res as AddressArrayForVersion<Version>;
 }
