@@ -20,8 +20,8 @@ import {
 import { Submask } from "./submask.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { buildFromWildcard } from "../functions/buildAddresses.ts";
-import type { IPv6AddressContainer } from "../types/containers.ts";
-import { getIPv6Address } from "../functions/containers.ts";
+import type { IPv6AddressContainer, IPv6SubmaskContainer } from "../types/containers.ts";
+import { getIPv6Address, getIPv6Submask } from "../functions/containers.ts";
 
 /**
  * Class representing an IPv6 submask.
@@ -126,16 +126,14 @@ export class IPv6Submask extends Submask<6> {
    * @param submask - Submask to validate (as array or string)
    * @returns {boolean} True if valid, false otherwise
    */
-  static override isValidAddress(submask: number[] | string): boolean {
-    if (typeof submask === "string") {
-      try {
-        return this.isValidAddress(parseIPv6Address(submask, true));
-      } catch (_e) {
-        return false;
-      }
+  static override isValidAddress(submask: IPv6SubmaskContainer): boolean {
+    try {
+      getIPv6Submask(submask);
+      return true;
     }
-
-    return isCorrectSubmask(6, submask).valid;
+    catch {
+      return false;
+    }
   }
 
   /**

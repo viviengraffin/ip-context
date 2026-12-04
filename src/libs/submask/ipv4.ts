@@ -20,8 +20,8 @@ import {
 import { Submask } from "./submask.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { buildFromWildcard } from "../functions/buildAddresses.ts";
-import { getIPv4Address } from "../functions/containers.ts";
-import type { IPv4AddressContainer } from "../types/containers.ts";
+import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
+import type { IPv4AddressContainer, IPv4SubmaskContainer } from "../types/containers.ts";
 
 /**
  * Class representing an IPv4 submask.
@@ -132,12 +132,14 @@ export class IPv4Submask extends Submask<4> {
    * @param submask - Submask to validate (as array or string)
    * @returns {boolean} True if valid, false otherwise
    */
-  static override isValidAddress(submask: number[] | string): boolean {
-    if (typeof submask === "string") {
-      submask = submask.split(".").map(Number);
+  static override isValidAddress(submask: IPv4SubmaskContainer): boolean {
+    try {
+      getIPv4Submask(submask);
+      return true;
     }
-
-    return isCorrectSubmask(4, submask).valid;
+    catch {
+      return false;
+    }
   }
 
   /**
