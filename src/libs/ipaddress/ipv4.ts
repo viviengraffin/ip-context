@@ -32,6 +32,7 @@ import type {
   IPv4SubmaskContainer,
 } from "../types/containers.ts";
 import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
+import type { Address } from "../address.ts";
 
 /**
  * Class representing an IPv4 address.
@@ -114,6 +115,16 @@ export class IPv4Address extends IPAddress<4> {
         _uint: uint,
       },
     });
+  }
+
+  /**
+   * Creates an IPv4Address from a big integer.
+   * 
+   * @param bigint Big integer representation of the address
+   * @returns {IPv4Address} New IPv4Address instance
+   */
+  static override fromBigInt(bigint: bigint): IPv4Address {
+    return this.fromUint(Number(bigint));
   }
 
   /**

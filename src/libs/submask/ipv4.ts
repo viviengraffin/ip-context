@@ -24,6 +24,7 @@ import type {
   IPv4AddressContainer,
   IPv4SubmaskContainer,
 } from "../types/containers.ts";
+import type { Address } from "../address.ts";
 
 /**
  * Class representing an IPv4 submask.
@@ -114,6 +115,10 @@ export class IPv4Submask extends Submask<4> {
         _uint: uint,
       },
     });
+  }
+
+  static override fromBigInt(bigint: bigint): IPv4Submask {
+    return this.fromUint(Number(bigint));
   }
 
   static override fromBinaryString(binaryString: string): IPv4Submask {

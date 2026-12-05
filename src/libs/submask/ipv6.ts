@@ -24,6 +24,7 @@ import type {
   IPv6SubmaskContainer,
 } from "../types/containers.ts";
 import { getIPv6Address, getIPv6Submask } from "../functions/containers.ts";
+import type { Address } from "../address.ts";
 
 /**
  * Class representing an IPv6 submask.
@@ -108,6 +109,10 @@ export class IPv6Submask extends Submask<6> {
         _uint: uint,
       },
     });
+  }
+
+  static override fromBigInt(bigint: bigint): IPv6Submask {
+    return this.fromUint(bigint);
   }
 
   static override fromBinaryString(binaryString: string): IPv6Submask {

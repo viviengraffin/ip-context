@@ -31,6 +31,7 @@ import type {
   IPv6SubmaskContainer,
 } from "../types/containers.ts";
 import { getIPv6Address, getIPv6Submask } from "../functions/containers.ts";
+import type { Address } from "../address.ts";
 
 /**
  * Class representing an IPv6 address.
@@ -84,6 +85,17 @@ export class IPv6Address extends IPAddress<6> {
         _ip6ArpaString,
       },
     });
+  }
+
+  /**
+   * Creates an IPv6Address from a big integer.
+   * 
+   * @param bigint Big integer representation of the address
+   * @param zoneId Optional zone identifier
+   * @returns {IPv6Address} New IPv6Address instance
+   */
+  static override fromBigInt(bigint: bigint, zoneId?: string): IPv6Address {
+    return this.fromUint(bigint, zoneId);
   }
 
   /**
