@@ -191,6 +191,17 @@ export abstract class Address<
   abstract toUint(): NumberTypeForVersion<Version>;
 
   /**
+   * Returns the address as an unsigned big integer.
+   *
+   * @returns {bigint} Unsigned big integer representation of the address
+   */
+  toBigInt(): bigint {
+    return this.version === 6
+      ? (this.toUint() as bigint)
+      : BigInt(this.toUint());
+  }
+
+  /**
    * Returns the binary separated string representation of this address
    *
    * @returns {string} binary separated string representation
@@ -251,6 +262,25 @@ export abstract class Address<
 
       return res;
     }
+  }
+
+  /**
+   * Returns the hex separated string of this address
+   *
+   * @returns {string} hex separated string representation
+   */
+  toHexSeparatedString(): string {
+    const { arrayLength, bitsByItem } = ADDRESS_VERSIONS[this.version];
+    const pad = bitsByItem / 4;
+    const sep = this.version === 4 ? "." : ":";
+    let res = "";
+
+    for (let i = 0; i < arrayLength - 1; i++) {
+      res += `${this.array[i].toString(16).padStart(pad, "0")}${sep}`;
+    }
+    res += `${this.array[arrayLength - 1].toString(16).padStart(pad, "0")}`;
+
+    return res;
   }
 
   /**
