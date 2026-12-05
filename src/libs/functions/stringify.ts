@@ -55,8 +55,11 @@ function searchMaxZeroSuite(address: Uint16Array): [number, number] | null {
  * @param address IPv6 Uint16Array representation
  * @returns {string} IPv6 string representation (for example: "2001:db::1")
  */
-export function stringifyIPv6Address(address: Uint16Array): string {
-  const skipIndexes = searchMaxZeroSuite(address);
+export function stringifyIPv6Address(
+  address: Uint16Array,
+  short: boolean = true,
+): string {
+  const skipIndexes = short ? searchMaxZeroSuite(address) : null;
   let index = 0;
   const res: string[] = [];
 

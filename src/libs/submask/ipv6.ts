@@ -179,6 +179,15 @@ export class IPv6Submask extends Submask<6> {
   }
 
   /**
+   * Converts the submask to its string representation
+   *
+   * @returns {string} String representation (for example: "ffff:ffff:ffff:ffff:0:0:0:0")
+   */
+  toLongString(): string {
+    return stringifyIPv6Address(this.array, false);
+  }
+
+  /**
    * Converts the submask to a 128-bit unsigned integer.
    *
    * @returns {bigint} 128-bit unsigned integer representation

@@ -356,6 +356,16 @@ export class IPv6Address extends IPAddress<6> {
   }
 
   /**
+   * Returns the long string representation of this IPv6 address.
+   *
+   * @param displayZoneId - If true, includes the zone identifier in the string (default: true for link-local addresses)
+   * @returns {string} String representation (for example: "2001:db8:0:0:0:0:0:1" or "2001:db8:0:0:0:0:0:1%eth0")
+   */
+  toLongString(displayZoneId: boolean = this.isLocalLink()): string {
+    return `${stringifyIPv6Address(this.array, false)}${displayZoneId && this.zoneId !== null ? this.zoneId : ""}`;
+  }
+
+  /**
    * Returns the IPv4-mapped string representation of this address.
    *
    * @returns {string} IPv4-mapped string representation (for example: "::ffff:192.168.1.1")
