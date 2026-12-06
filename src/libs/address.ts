@@ -71,11 +71,10 @@ export abstract class Address<
     throw new NonImplementedStaticMethodError();
   }
 
-
   /**
    * Creates an Address instance from an unsigned big integer.
    * Must be implemented by child classes.
-   * 
+   *
    * @param _bigint - Unsigned big integer representation of the address
    */
   static fromBigInt(_bigint: bigint): Address {

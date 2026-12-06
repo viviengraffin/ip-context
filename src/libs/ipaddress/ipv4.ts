@@ -119,7 +119,7 @@ export class IPv4Address extends IPAddress<4> {
 
   /**
    * Creates an IPv4Address from a big integer.
-   * 
+   *
    * @param bigint Big integer representation of the address
    * @returns {IPv4Address} New IPv4Address instance
    */

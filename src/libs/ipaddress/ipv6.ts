@@ -89,7 +89,7 @@ export class IPv6Address extends IPAddress<6> {
 
   /**
    * Creates an IPv6Address from a big integer.
-   * 
+   *
    * @param bigint Big integer representation of the address
    * @param zoneId Optional zone identifier
    * @returns {IPv6Address} New IPv6Address instance
