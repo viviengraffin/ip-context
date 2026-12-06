@@ -78,3 +78,11 @@ test("1:2:3", () => {
 test("1..3.4", () => {
   expect(() => ip("1..3.4")).toThrow();
 });
+
+test("1.1a.0.0", ()=>{
+  expect(()=>ip("1.1a.0.0")).toThrow();
+});
+
+test("2001:db8::fg", ()=>{
+  expect(()=>ip("2001:db8::fg")).toThrow();
+});
