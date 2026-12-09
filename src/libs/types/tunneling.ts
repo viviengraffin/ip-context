@@ -1,5 +1,7 @@
+import type { IPv6Context } from "../context.ts";
 import type { SixToFour } from "../tunneling/6to4.ts";
 import type { Mapped } from "../tunneling/mapped.ts";
+import type { NAT64 } from "../tunneling/nat64.ts";
 import type { Teredo } from "../tunneling/teredo.ts";
 
 /**
@@ -23,6 +25,13 @@ export type TeredoDatas = {
   port: number;
 };
 
+export type TunnelingPrefixObject = {
+  prefix: number[] | Uint16Array;
+  length: number;
+};
+
+export type TunnelingPrefix = string | TunnelingPrefixObject | IPv6Context;
+
 /**
  * An object contains all tunneling methods for convert an IPv6 address to an IPv4 address or vice versa
  */
@@ -30,6 +39,7 @@ export type TunnelingModesObject = {
   MAPPED: typeof Mapped;
   SIX_TO_FOUR: typeof SixToFour;
   TEREDO: typeof Teredo;
+  NAT64: typeof NAT64;
 };
 
 /**

@@ -1,11 +1,11 @@
 import { IncorrectAddressError } from "../error.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
+import { type TunnelingMode } from "./index.ts";
 import {
   copyIPv4ToIPv6Address,
   copyIPv6ToIPv4Address,
   fillPrefix,
-  type TunnelingMode,
-} from "./index.ts";
+} from "./functions.ts";
 
 /**
  * IPv4-mapped IPv6 address conversion mode.

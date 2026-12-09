@@ -37,3 +37,81 @@ describe("6to4", () => {
     ).toBe(true);
   });
 });
+
+describe("NAT64", () => {
+  test("toIPv6 well known", () => {
+    expect(
+      TUNNELING_MODES.NAT64.toIPv6(
+        IPv4Address.fromString("192.168.0.1"),
+      ).toString(),
+    ).toBe("64:ff9b::c0a8:1");
+  });
+
+  test("toIPv6 correct", () => {
+    expect(
+      TUNNELING_MODES.NAT64.toIPv6(
+        IPv4Address.fromString("192.168.0.1"),
+        "2001:db8::/32",
+      ).toString(),
+    ).toBe("2001:db8:c0a8:1::");
+  });
+
+  test("toIPv6 incorrect submask", () => {
+    expect(() =>
+      TUNNELING_MODES.NAT64.toIPv6(
+        IPv4Address.fromString("192.168.0.1"),
+        "2001:db8::/16",
+      ),
+    ).toThrow();
+  });
+
+  test("toIPv6 prefix is not a network address", () => {
+    expect(() =>
+      TUNNELING_MODES.NAT64.toIPv6(
+        IPv4Address.fromString("192.168.0.1"),
+        "2001:db8::1/32",
+      ),
+    ).toThrow();
+  });
+
+  test("toIPv4 well known", () => {
+    expect(
+      TUNNELING_MODES.NAT64.toIPv4(
+        IPv6Address.fromString("64:ff9b::c0a8:1"),
+      ).toString(),
+    ).toBe("192.168.0.1");
+  });
+
+  test("toIPv4 correct", () => {
+    expect(
+      TUNNELING_MODES.NAT64.toIPv4(
+        IPv6Address.fromString("2001:db8:c0a8:1::"),
+        "2001:db8::/32",
+      ).toString(),
+    ).toBe("192.168.0.1");
+  });
+
+  test("toIPv4 incorrect submask", () => {
+    expect(() =>
+      TUNNELING_MODES.NAT64.toIPv4(
+        IPv6Address.fromString("2001:db8:c0a8:1::"),
+        "2001:db8::/16",
+      ),
+    ).toThrow();
+  });
+
+  test("toIPv4 prefix is not a network address", () => {
+    expect(() =>
+      TUNNELING_MODES.NAT64.toIPv4(IPv6Address.fromString("2001:db8::1/32")),
+    ).toThrow();
+  });
+
+  test("toIPv6 -> toIPv4", () => {
+    const ipv4 = IPv4Address.fromString("192.168.0.1");
+    const ipv6 = TUNNELING_MODES.NAT64.toIPv6(ipv4, "2001:db8::/40");
+
+    expect(TUNNELING_MODES.NAT64.toIPv4(ipv6, "2001:db8::/40").toString()).toBe(
+      "192.168.0.1",
+    );
+  });
+});
