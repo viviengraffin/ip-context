@@ -1,3 +1,4 @@
+import type { IPv6Context } from "../context.ts";
 import type { AddressContainers, AddressVersions } from "./address.ts";
 import type { NumberTypes } from "./common.ts";
 
@@ -60,7 +61,18 @@ export type IncorrectAddressErrorDatas =
       type: "invalid-uint";
       version: AddressVersions;
       value: bigint | number;
+    }
+  | {
+      type: "nat64-invalid-cidr";
+      cidr: number;
+    }
+  | {
+      type: "invalid-prefix";
+      method: MethodName;
+      prefix: IPv6Context;
     };
+
+export type MethodName = "nat64";
 
 /**
  * Data structure for ContextError.

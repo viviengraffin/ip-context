@@ -88,6 +88,8 @@ export class IncorrectAddressError extends Error {
         return `${datas.flags} is not a valid Teredo flag`;
       case "teredo-incorrect-port":
         return `${datas.port} is not a valid port`;
+      case "invalid-prefix":
+        return `The prefix "${datas.prefix.network.toString()}/${datas.prefix.cidr}" is invalid for "${datas.method}"`;
       default:
         return "Unknown error";
     }

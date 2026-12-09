@@ -32,7 +32,6 @@ import type {
   IPv4SubmaskContainer,
 } from "../types/containers.ts";
 import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
-import type { Address } from "../address.ts";
 
 /**
  * Class representing an IPv4 address.

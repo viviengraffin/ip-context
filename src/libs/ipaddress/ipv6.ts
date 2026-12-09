@@ -31,7 +31,6 @@ import type {
   IPv6SubmaskContainer,
 } from "../types/containers.ts";
 import { getIPv6Address, getIPv6Submask } from "../functions/containers.ts";
-import type { Address } from "../address.ts";
 
 /**
  * Class representing an IPv6 address.

@@ -1,13 +1,11 @@
-import {
-  IPv4_ITEM_REGEX,
-} from "../const.ts";
+import { IPv4_ITEM_REGEX } from "../const.ts";
 import { IPv6Context } from "../context.ts";
+import { IncorrectAddressError } from "../error.ts";
 import { addressEquals } from "../functions/common.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
 import { IPv6Submask } from "../submask/ipv6.ts";
-import type {
-  TunnelingPrefix,
-} from "../types/tunneling.ts";
+import type { MethodName } from "../types/error.ts";
+import type { TunnelingPrefix } from "../types/tunneling.ts";
 
 /**
  * Copies the IPv4 part from an IPv6 address (Uint16Array) to a new IPv4Address.
@@ -151,14 +149,15 @@ export function getPrefixContext(prefix: TunnelingPrefix): IPv6Context {
         throw new Error();
       }
       const cidr = Number(cidrString);
-
-      if (!validatePrefixLength(cidr)) {
-        throw new Error();
-      }
-      return new IPv6Context(
+      const ctx = new IPv6Context(
         IPv6Address.fromString(addressString),
         IPv6Submask.fromCidr(cidr),
       );
+
+      if (!validatePrefixLength(cidr)) {
+        invalidPrefix("nat64", ctx);
+      }
+      return ctx;
     case "object":
       if (prefix === null) {
         throw new Error();
@@ -166,13 +165,14 @@ export function getPrefixContext(prefix: TunnelingPrefix): IPv6Context {
       if (prefix instanceof IPv6Context) {
         return prefix;
       }
-      if (!validatePrefixLength(prefix.length)) {
-        throw new Error();
-      }
-      return new IPv6Context(
+      const ctx2 = new IPv6Context(
         new IPv6Address(prefix.prefix),
         IPv6Submask.fromCidr(prefix.length),
       );
+      if (!validatePrefixLength(prefix.length)) {
+        invalidPrefix("nat64", ctx2);
+      }
+      return ctx2;
     default:
       throw new Error();
   }
@@ -180,4 +180,12 @@ export function getPrefixContext(prefix: TunnelingPrefix): IPv6Context {
 
 export function isValidPrefix(prefix: IPv6Context): boolean {
   return addressEquals(prefix.address.array, prefix.network.array);
+}
+
+export function invalidPrefix(method: MethodName, prefix: IPv6Context): never {
+  throw new IncorrectAddressError({
+    type: "invalid-prefix",
+    method,
+    prefix,
+  });
 }

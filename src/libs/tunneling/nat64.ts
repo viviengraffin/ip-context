@@ -7,6 +7,7 @@ import type { TunnelingPrefix } from "../types/tunneling.ts";
 import {
   copyIPv4BigIntToIPv6BigInt,
   getPrefixContext,
+  invalidPrefix,
   isValidPrefix,
 } from "./functions.ts";
 import type { TunnelingMode } from "./index.ts";
@@ -48,6 +49,13 @@ function getIPv4Address(
   return (firstPart << firstPartLeftShift) | secondPart;
 }
 
+function invalidCidr(cidr: number): never {
+  throw new IncorrectAddressError({
+    type: "nat64-invalid-cidr",
+    cidr,
+  });
+}
+
 function hasReservedBits(bigint: bigint): boolean {
   return ((bigint >> 56n) & 0xffn) === 0n;
 }
@@ -62,8 +70,7 @@ export class NAT64 implements TunnelingMode {
       return false;
     }
     const hasReserved =
-      prefixCtx.cidr === 96 ||
-      hasReservedBits(arrayToUint(6, prefixCtx.network.array));
+      prefixCtx.cidr === 96 || hasReservedBits(prefixCtx.network.toBigInt());
     return hasReserved && prefixCtx.includes(ipv6);
   }
 
@@ -93,13 +100,13 @@ export class NAT64 implements TunnelingMode {
   static toIPv4(
     ipv6: IPv6Address,
     prefix: TunnelingPrefix = DEFAULT_NAT64_PREFIX,
-  ) {
+  ): IPv4Address {
     const prefixCtx = getPrefixContext(prefix);
 
     if (!this.isValid(ipv6, prefixCtx)) {
       throw new IncorrectAddressError({
         type: "invalid-ipv6-tunneling",
-        method: "NAT64",
+        method: "nat64",
         address: ipv6.toString(),
       });
     }
@@ -124,17 +131,17 @@ export class NAT64 implements TunnelingMode {
       case 96:
         return IPv4Address.fromBigInt(ipv6.toBigInt() & 0xffffffffn);
       default:
-        throw new Error();
+        invalidCidr(prefixCtx.cidr);
     }
   }
 
   static toIPv6(
     ipv4: IPv4Address,
     prefix: TunnelingPrefix = DEFAULT_NAT64_PREFIX,
-  ) {
+  ): IPv6Address {
     const prefixCtx = getPrefixContext(prefix);
     if (!this.isValidPrefix(prefixCtx)) {
-      throw new Error();
+      invalidPrefix("nat64", prefixCtx);
     }
 
     const ipv4BigInt = ipv4.toBigInt();
@@ -173,7 +180,7 @@ export class NAT64 implements TunnelingMode {
           copyIPv4BigIntToIPv6BigInt(32n, prefixBigInt, ipv4BigInt),
         );
       default:
-        throw new Error();
+        invalidCidr(prefixCtx.cidr);
     }
   }
 }
