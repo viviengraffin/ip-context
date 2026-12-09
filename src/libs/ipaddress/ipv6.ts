@@ -1,5 +1,5 @@
 import { IPAddress } from "./ipaddress.ts";
-import { IPv6Context } from "../context.ts";
+import { IPv6Context } from "../context/index.ts";
 import { IncorrectAddressError } from "../error.ts";
 import { getIPv6AddressStringType, verifyZoneId } from "../functions/check.ts";
 import { addressEquals } from "../functions/common.ts";

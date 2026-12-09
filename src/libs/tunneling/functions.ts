@@ -1,5 +1,5 @@
 import { IPv4_ITEM_REGEX } from "../const.ts";
-import { IPv6Context } from "../context.ts";
+import { IPv6Context } from "../context/index.ts";
 import { IncorrectAddressError } from "../error.ts";
 import { addressEquals } from "../functions/common.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";

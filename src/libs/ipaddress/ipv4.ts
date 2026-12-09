@@ -1,5 +1,5 @@
 import { IPAddress } from "./ipaddress.ts";
-import { IPv4Context } from "../context.ts";
+import { IPv4Context } from "../context/index.ts";
 import { IncorrectAddressError } from "../error.ts";
 import { addressEquals, reverse } from "../functions/common.ts";
 import {

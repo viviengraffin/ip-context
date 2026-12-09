@@ -1,4 +1,4 @@
-import type { IPv6Context } from "../context.ts";
+import type { IPv6Context } from "../context/index.ts";
 import type { AddressContainers, AddressVersions } from "./address.ts";
 import type { NumberTypes } from "./common.ts";
 

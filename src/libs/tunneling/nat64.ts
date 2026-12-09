@@ -1,4 +1,4 @@
-import { IPv6Context } from "../context.ts";
+import { IPv6Context } from "../context/index.ts";
 import { IncorrectAddressError } from "../error.ts";
 import { arrayToUint } from "../functions/uint.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";

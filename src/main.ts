@@ -17,7 +17,7 @@ export {
   contextWithHosts,
   IPv4Context,
   IPv6Context,
-} from "./libs/context.ts";
+} from "./libs/context/index.ts";
 export {
   ContextError,
   IncorrectAddressError,

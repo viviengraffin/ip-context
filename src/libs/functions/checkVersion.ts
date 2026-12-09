@@ -1,4 +1,4 @@
-import { IPv4Context, IPv6Context } from "../context.ts";
+import { IPv4Context, IPv6Context } from "../context/index.ts";
 import { IPv4Address } from "../ipaddress/ipv4.ts";
 import { IPv6Address } from "../ipaddress/ipv6.ts";
 import { IPv4Submask } from "../submask/ipv4.ts";

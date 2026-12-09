@@ -1,5 +1,5 @@
 import { ADDRESS_VERSIONS } from "../const.ts";
-import type { IPv4Context, IPv6Context } from "../context.ts";
+import type { IPv4Context, IPv6Context } from "../context/index.ts";
 import { ContextError } from "../error.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
 import type {
