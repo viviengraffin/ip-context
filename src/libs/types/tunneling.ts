@@ -3,6 +3,7 @@ import type { SixToFour } from "../tunneling/6to4.ts";
 import type { Mapped } from "../tunneling/mapped.ts";
 import type { NAT64 } from "../tunneling/nat64.ts";
 import type { Teredo } from "../tunneling/teredo.ts";
+import type { IPv4AddressContainer } from "./containers.ts";
 
 /**
  * All tunneling classes with params for IPv4 -> IPv6
@@ -20,7 +21,7 @@ export type TunnelingModeParams4To6<
 > = TunnelingMode extends typeof Teredo ? TeredoDatas : never;
 
 export type TeredoDatas = {
-  ipv4: Uint8Array;
+  ipv4: IPv4AddressContainer;
   flags: number;
   port: number;
 };

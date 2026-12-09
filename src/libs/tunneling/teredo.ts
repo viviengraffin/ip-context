@@ -8,6 +8,7 @@ import {
   copyIPv6ToIPv4Address,
   fillPrefix,
 } from "./functions.ts";
+import { getIPv4Address } from "../functions/containers.ts";
 
 /**
  * Teredo IPv6 address conversion mode.
@@ -42,8 +43,9 @@ export class Teredo implements TunnelingMode {
         port: params.port,
       });
     }
+    const paramsIpv4 = getIPv4Address(params.ipv4);
     let ipv6 = fillPrefix([0x2001, 0]);
-    ipv6 = copyIPv4ToIPv6Address(params.ipv4, ipv6, 2, true);
+    ipv6 = copyIPv4ToIPv6Address(paramsIpv4.array, ipv6, 2, true);
     ipv6[4] = params.flags;
     ipv6[5] = params.port ^ 0xffff;
     return copyIPv4ToIPv6Address(
