@@ -267,6 +267,8 @@ export class IPv4Address extends IPAddress<4> {
    * @param params - Parameters for the conversion (for example: teredo params)
    * @returns {IPv6Address} New IPv6Address instance
    * @throws {IncorrectAddressError} If the conversion mode is not supported
+   *
+   * @deprecated
    */
   toIPv6Address<T extends TunnelingModeWithParams4To6>(
     tunnelingMode: T,
@@ -278,6 +280,8 @@ export class IPv4Address extends IPAddress<4> {
    * @param tunnelingMode - Conversion mode (for example: TUNNELING_MODES.MAPPED,TUNNELING_MODES.SIX_TO_FOUR)
    * @returns {IPv6Address} New IPv6Address instance
    * @throws {IncorrectAddressError} If the conversion mode is not supported
+   *
+   * @deprecated
    */
   toIPv6Address(tunnelingMode: TunnelingModeWithoutParams4To6): IPv6Address;
   toIPv6Address(

@@ -434,6 +434,8 @@ export class IPv6Address extends IPAddress<6> {
    * const ip4=ip6.toIPv4Address(TUNNELING_MODES.SIX_TO_FOUR); // IPv4Address
    * console.log(ip4.toString()); // "192.168.1.1"
    * ```
+   *
+   * @deprecated
    */
   toIPv4Address(tunnelingMode: TunnelingModes): IPv4Address {
     return tunnelingMode.toIPv4(this);
