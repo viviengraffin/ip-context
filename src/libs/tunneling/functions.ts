@@ -1,16 +1,12 @@
 import {
-  ADDRESS_VERSIONS,
   IPv4_ITEM_REGEX,
-  SUBMASK_POSSIBLE_BLOCKS,
 } from "../const.ts";
 import { IPv6Context } from "../context.ts";
 import { addressEquals } from "../functions/common.ts";
-import { parseIPv6Address } from "../functions/parsing.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
 import { IPv6Submask } from "../submask/ipv6.ts";
 import type {
   TunnelingPrefix,
-  TunnelingPrefixObject,
 } from "../types/tunneling.ts";
 
 /**
