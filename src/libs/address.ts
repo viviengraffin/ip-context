@@ -164,7 +164,8 @@ export abstract class Address<
    * Get the blocks typed array representing this address
    */
   get array(): AddressArrayForVersion<Version> {
-    return this._array;
+    const { arrayConstructor } = ADDRESS_VERSIONS[this.version];
+    return new arrayConstructor(this._array) as AddressArrayForVersion<Version>;
   }
 
   /**
