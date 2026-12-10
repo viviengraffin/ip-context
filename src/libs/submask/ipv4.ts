@@ -24,7 +24,6 @@ import type {
   IPv4AddressContainer,
   IPv4SubmaskContainer,
 } from "../types/containers.ts";
-import type { Address } from "../address.ts";
 
 /**
  * Class representing an IPv4 submask.

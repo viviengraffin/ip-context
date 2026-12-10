@@ -1,6 +1,5 @@
 import { IPv6Context } from "../context/index.ts";
 import { IncorrectAddressError } from "../error.ts";
-import { arrayToUint } from "../functions/uint.ts";
 import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
 import { IPv6Submask } from "../submask/ipv6.ts";
 import type { TunnelingPrefix } from "../types/tunneling.ts";
@@ -9,6 +8,8 @@ import {
   getPrefixContext,
   invalidPrefix,
   isValidPrefix,
+  throwIfNotIPv4,
+  throwIfNotIPv6,
 } from "./functions.ts";
 import type { TunnelingMode } from "./index.ts";
 
@@ -65,17 +66,12 @@ export class NAT64 implements TunnelingMode {
     ipv6: IPv6Address,
     prefix: TunnelingPrefix = DEFAULT_NAT64_PREFIX,
   ): boolean {
-    const prefixCtx = getPrefixContext(prefix);
-    if (!this.isValidPrefix(prefixCtx)) {
-      return false;
-    }
-    const hasReserved =
-      prefixCtx.cidr === 96 || hasReservedBits(prefixCtx.network.toBigInt());
-    return hasReserved && prefixCtx.includes(ipv6);
+    const prefixCtx = getPrefixContext("nat64", prefix);
+    return this.isValidPrefix(prefixCtx) && prefixCtx.includes(ipv6);
   }
 
   static isValidPrefix(prefix: TunnelingPrefix): boolean {
-    const prefixCtx = getPrefixContext(prefix);
+    const prefixCtx = getPrefixContext("nat64", prefix);
     return (
       this.isValidPrefixLength(prefixCtx.cidr) &&
       isValidPrefix(prefixCtx) &&
@@ -101,9 +97,14 @@ export class NAT64 implements TunnelingMode {
     ipv6: IPv6Address,
     prefix: TunnelingPrefix = DEFAULT_NAT64_PREFIX,
   ): IPv4Address {
-    const prefixCtx = getPrefixContext(prefix);
+    throwIfNotIPv6(ipv6);
+    const prefixCtx = getPrefixContext("nat64", prefix);
 
-    if (!this.isValid(ipv6, prefixCtx)) {
+    if (!this.isValidPrefix(prefixCtx)) {
+      invalidPrefix("nat64", prefixCtx);
+    }
+
+    if (!prefixCtx.includes(ipv6)) {
       throw new IncorrectAddressError({
         type: "invalid-ipv6-tunneling",
         method: "nat64",
@@ -139,13 +140,14 @@ export class NAT64 implements TunnelingMode {
     ipv4: IPv4Address,
     prefix: TunnelingPrefix = DEFAULT_NAT64_PREFIX,
   ): IPv6Address {
-    const prefixCtx = getPrefixContext(prefix);
+    throwIfNotIPv4(ipv4);
+    const prefixCtx = getPrefixContext("nat64", prefix);
     if (!this.isValidPrefix(prefixCtx)) {
       invalidPrefix("nat64", prefixCtx);
     }
 
     const ipv4BigInt = ipv4.toBigInt();
-    const prefixBigInt = arrayToUint(6, prefixCtx.network.array);
+    const prefixBigInt = prefixCtx.network.toBigInt();
 
     switch (prefixCtx.cidr) {
       case 96:

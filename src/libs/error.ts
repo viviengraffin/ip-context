@@ -90,6 +90,8 @@ export class IncorrectAddressError extends Error {
         return `${datas.port} is not a valid port`;
       case "invalid-prefix":
         return `The prefix "${datas.prefix.network.toString()}/${datas.prefix.cidr}" is invalid for "${datas.method}"`;
+      case "invalid-type":
+        return `The expected type is ${datas.expected}, but receive ${datas.variable.constructor ? datas.variable.constructor.name : typeof datas.variable}`;
       default:
         return "Unknown error";
     }
