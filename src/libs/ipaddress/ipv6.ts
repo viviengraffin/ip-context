@@ -357,7 +357,7 @@ export class IPv6Address extends IPAddress<6> {
    */
   override toString(displayZoneId: boolean = this.isLocalLink()): string {
     if (this._string === undefined) {
-      this._string = stringifyIPv6Address(this.array);
+      this._string = stringifyIPv6Address(this._array);
     }
 
     return (
@@ -373,7 +373,7 @@ export class IPv6Address extends IPAddress<6> {
    * @returns {string} String representation (for example: "2001:db8:0:0:0:0:0:1" or "2001:db8:0:0:0:0:0:1%eth0")
    */
   toLongString(displayZoneId: boolean = this.isLocalLink()): string {
-    return `${stringifyIPv6Address(this.array, false)}${displayZoneId && this.zoneId !== null ? this.zoneId : ""}`;
+    return `${stringifyIPv6Address(this._array, false)}${displayZoneId && this.zoneId !== null ? this.zoneId : ""}`;
   }
 
   /**
@@ -393,7 +393,7 @@ export class IPv6Address extends IPAddress<6> {
    */
   @memoize("_uint")
   override toUint(): bigint {
-    return arrayToUint(6, this.array);
+    return arrayToUint(6, this._array);
   }
 
   /**
@@ -464,7 +464,7 @@ export class IPv6Address extends IPAddress<6> {
    * @returns {boolean} True if the address is link-local, false otherwise
    */
   isLocalLink(): boolean {
-    return (this.array[0] & 0b1111111111000000) === 0xfe80;
+    return (this._array[0] & 0b1111111111000000) === 0xfe80;
   }
 
   /**
@@ -473,7 +473,7 @@ export class IPv6Address extends IPAddress<6> {
    * @returns {boolean} True if the address is multicast, false otherwise
    */
   isMulticast(): boolean {
-    return this.array[0] >> 8 === 0xff;
+    return this._array[0] >> 8 === 0xff;
   }
 
   /**
@@ -482,7 +482,7 @@ export class IPv6Address extends IPAddress<6> {
    * @returns {boolean} True if the address is unique local, false otherwise
    */
   isUniqueLocal(): boolean {
-    return (this.array[0] & 0xfc00) === 0xfc00;
+    return (this._array[0] & 0xfc00) === 0xfc00;
   }
 
   /**
@@ -491,7 +491,7 @@ export class IPv6Address extends IPAddress<6> {
    * @returns {boolean} True if the address is unicast, false otherwise
    */
   isUnicast(): boolean {
-    return (this.array[0] & 0b1110000000000000) === 0x2000;
+    return (this._array[0] & 0b1110000000000000) === 0x2000;
   }
 
   /**
@@ -500,7 +500,7 @@ export class IPv6Address extends IPAddress<6> {
    * @returns {boolean} True if the address is reserved, false otherwise
    */
   isReserved(): boolean {
-    return this.array[0] >> 8 === 0;
+    return this._array[0] >> 8 === 0;
   }
 
   /**
@@ -573,7 +573,7 @@ export class IPv6Address extends IPAddress<6> {
    */
   @memoize("_byteArray")
   override toByteArray(): Uint8Array {
-    return uint16ArrayToByteArray(this.array);
+    return uint16ArrayToByteArray(this._array);
   }
 
   /**

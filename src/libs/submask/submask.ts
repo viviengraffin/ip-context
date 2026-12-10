@@ -70,8 +70,8 @@ export abstract class Submask<
     const possibleBlocks = SUBMASK_POSSIBLE_BLOCKS[this.version];
     let value = 0;
 
-    for (let i = 0; i < this.array.length; i++) {
-      const bitsToAdd = possibleBlocks.indexOf(this.array[i]);
+    for (let i = 0; i < this._array.length; i++) {
+      const bitsToAdd = possibleBlocks.indexOf(this._array[i]);
       if (bitsToAdd === 0) {
         break;
       }
@@ -110,7 +110,7 @@ export abstract class Submask<
     const wildcardArray = new arrayConstructor(arrayLength);
 
     for (let i = 0; i < arrayLength; i++) {
-      wildcardArray[i] = notUint(this.array[i]);
+      wildcardArray[i] = notUint(this._array[i]);
     }
 
     return this.version === 4

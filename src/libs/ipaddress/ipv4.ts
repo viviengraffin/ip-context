@@ -227,7 +227,7 @@ export class IPv4Address extends IPAddress<4> {
    * @returns {IPv4AddressClasses} The address class
    */
   get class(): IPv4AddressClasses {
-    const firstItem = this.array[0];
+    const firstItem = this._array[0];
 
     if (firstItem < 128) return "A";
     if (firstItem < 192) return "B";
@@ -244,7 +244,7 @@ export class IPv4Address extends IPAddress<4> {
    */
   @memoize("_string")
   override toString(): string {
-    return stringifyIPv4Address(this.array);
+    return stringifyIPv4Address(this._array);
   }
 
   /**
@@ -254,7 +254,7 @@ export class IPv4Address extends IPAddress<4> {
    */
   override toUint(): number {
     if (this._uint === undefined) {
-      this._uint = arrayToUint(4, this.array);
+      this._uint = arrayToUint(4, this._array);
     }
     return this._uint as number;
   }
@@ -298,7 +298,7 @@ export class IPv4Address extends IPAddress<4> {
    * @returns {boolean} True if the address is loopback, false otherwise
    */
   override isLoopback(): boolean {
-    return this.array[0] === 127;
+    return this._array[0] === 127;
   }
 
   /**
@@ -308,9 +308,9 @@ export class IPv4Address extends IPAddress<4> {
    */
   isPrivate(): boolean {
     return (
-      this.array[0] === 10 ||
-      (this.array[0] === 172 && (this.array[1] & 0b11110000) === 16) ||
-      (this.array[0] === 192 && this.array[1] === 168)
+      this._array[0] === 10 ||
+      (this._array[0] === 172 && (this._array[1] & 0b11110000) === 16) ||
+      (this._array[0] === 192 && this._array[1] === 168)
     );
   }
 
@@ -320,7 +320,7 @@ export class IPv4Address extends IPAddress<4> {
    * @returns {boolean} True if the address is multicast, false otherwise
    */
   isMulticast(): boolean {
-    return (this.array[0] & 0b11110000) === 224;
+    return (this._array[0] & 0b11110000) === 224;
   }
 
   /**
@@ -329,7 +329,7 @@ export class IPv4Address extends IPAddress<4> {
    * @returns {boolean} True if the address is reserved, false otherwise
    */
   isReserved(): boolean {
-    return (this.array[0] & 0b11110000) === 240;
+    return (this._array[0] & 0b11110000) === 240;
   }
 
   /**
@@ -469,7 +469,7 @@ export class IPv4Address extends IPAddress<4> {
    */
   @memoize()
   toInAddrArpaString(): string {
-    const res = reverse(4, this.array);
+    const res = reverse(4, this._array);
 
     return `${res.join(".")}.in-addr.arpa`;
   }

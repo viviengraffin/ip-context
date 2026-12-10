@@ -223,9 +223,9 @@ export abstract class Address<
     const sep = this.version === 4 ? "." : ":";
 
     for (let i = 0; i < arrayLength - 1; i++) {
-      res += this.array[i].toString(2).padStart(bitsByItem, "0") + sep;
+      res += this._array[i].toString(2).padStart(bitsByItem, "0") + sep;
     }
-    res += this.array[arrayLength - 1].toString(2).padStart(bitsByItem, "0");
+    res += this._array[arrayLength - 1].toString(2).padStart(bitsByItem, "0");
 
     return res;
   }
@@ -244,7 +244,7 @@ export abstract class Address<
       let res = "";
 
       for (let i = 0; i < arrayLength; i++) {
-        res += this.array[i].toString(2).padStart(bitsByItem, "0");
+        res += this._array[i].toString(2).padStart(bitsByItem, "0");
       }
 
       return res;
@@ -268,7 +268,7 @@ export abstract class Address<
       let res = "";
 
       for (let i = 0; i < arrayLength; i++) {
-        res += this.array[i].toString(16).padStart(pad, "0");
+        res += this._array[i].toString(16).padStart(pad, "0");
       }
 
       return res;
@@ -287,9 +287,9 @@ export abstract class Address<
     let res = "";
 
     for (let i = 0; i < arrayLength - 1; i++) {
-      res += `${this.array[i].toString(16).padStart(pad, "0")}${sep}`;
+      res += `${this._array[i].toString(16).padStart(pad, "0")}${sep}`;
     }
-    res += `${this.array[arrayLength - 1].toString(16).padStart(pad, "0")}`;
+    res += `${this._array[arrayLength - 1].toString(16).padStart(pad, "0")}`;
 
     return res;
   }
@@ -301,6 +301,6 @@ export abstract class Address<
    * @returns {boolean} True if these addresses are the same, false otherwise.
    */
   equals(b: this): boolean {
-    return addressEquals(this.array, b.array);
+    return addressEquals(this._array, b._array);
   }
 }
