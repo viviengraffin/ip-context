@@ -94,3 +94,4 @@ export const URL_IPv6_REGEXP = new RegExp(
 
 export const IPv4_ITEM_REGEX = /^[0-9]+$/;
 export const IPv6_ITEM_REGEX = /^[0-9a-fA-F]+$/;
+export const INT_REGEX = /^[0-9]+$/;

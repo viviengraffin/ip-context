@@ -1,4 +1,4 @@
-import { IPv4_ITEM_REGEX } from "../const.ts";
+import { INT_REGEX } from "../const.ts";
 import { IPv6Context } from "../context/index.ts";
 import { IncorrectAddressError } from "../error.ts";
 import { addressEquals } from "../functions/common.ts";
@@ -145,7 +145,7 @@ export function getPrefixContext(prefix: TunnelingPrefix): IPv6Context {
       }
 
       const [addressString, cidrString] = parts;
-      if (typeof cidrString !== "string" || !IPv4_ITEM_REGEX.test(cidrString)) {
+      if (typeof cidrString !== "string" || !INT_REGEX.test(cidrString)) {
         throw new Error();
       }
       const cidr = Number(cidrString);
@@ -160,21 +160,21 @@ export function getPrefixContext(prefix: TunnelingPrefix): IPv6Context {
       return ctx;
     case "object":
       if (prefix === null) {
-        throw new Error();
+        throw new Error("null not expected");
       }
-      if (prefix instanceof IPv6Context) {
-        return prefix;
-      }
-      const ctx2 = new IPv6Context(
-        new IPv6Address(prefix.prefix),
-        IPv6Submask.fromCidr(prefix.length),
-      );
-      if (!validatePrefixLength(prefix.length)) {
+      const ctx2 =
+        prefix instanceof IPv6Context
+          ? prefix
+          : new IPv6Context(
+              new IPv6Address(prefix.prefix),
+              IPv6Submask.fromCidr(prefix.length),
+            );
+      if (!validatePrefixLength(ctx2.cidr)) {
         invalidPrefix("nat64", ctx2);
       }
       return ctx2;
     default:
-      throw new Error();
+      throw new Error("Unexpected arg");
   }
 }
 
