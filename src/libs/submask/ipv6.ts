@@ -179,7 +179,7 @@ export class IPv6Submask extends Submask<6> {
    * @returns {string} String representation (for example: "ffff:ffff:ffff:ffff::")
    */
   override toString(): string {
-    return stringifyIPv6Address(this.array);
+    return stringifyIPv6Address(this._array);
   }
 
   /**
@@ -188,7 +188,7 @@ export class IPv6Submask extends Submask<6> {
    * @returns {string} String representation (for example: "ffff:ffff:ffff:ffff:0:0:0:0")
    */
   toLongString(): string {
-    return stringifyIPv6Address(this.array, false);
+    return stringifyIPv6Address(this._array, false);
   }
 
   /**
@@ -198,7 +198,7 @@ export class IPv6Submask extends Submask<6> {
    */
   override toUint(): bigint {
     if (this._uint === undefined) {
-      this._uint = arrayToUint(6, this.array);
+      this._uint = arrayToUint(6, this._array);
     }
     return this._uint as bigint;
   }
@@ -210,6 +210,6 @@ export class IPv6Submask extends Submask<6> {
    */
   @memoize("_byteArray")
   override toByteArray(): Uint8Array {
-    return uint16ArrayToByteArray(this.array);
+    return uint16ArrayToByteArray(this._array);
   }
 }

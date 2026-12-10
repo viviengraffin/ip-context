@@ -177,7 +177,7 @@ export class IPv4Submask extends Submask<4> {
    */
   @memoize("_string")
   override toString(): string {
-    return stringifyIPv4Address(this.array);
+    return stringifyIPv4Address(this._array);
   }
 
   /**
@@ -187,7 +187,7 @@ export class IPv4Submask extends Submask<4> {
    */
   override toUint(): number {
     if (this._uint === undefined) {
-      this._uint = arrayToUint(4, this.array);
+      this._uint = arrayToUint(4, this._array);
     }
     return this._uint as number;
   }
@@ -198,6 +198,6 @@ export class IPv4Submask extends Submask<4> {
    * @returns {Uint8Array} Byte array representation
    */
   override toByteArray(): Uint8Array {
-    return this.array;
+    return this._array;
   }
 }
