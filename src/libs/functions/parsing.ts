@@ -12,7 +12,7 @@ import type {
   ExtractCidrFromStringResult,
 } from "../types/address.ts";
 import type { ParseUrlResult } from "../types/common.ts";
-import { getIPv6AddressStringType } from "./check.ts";
+import { getIPv4AddressStringType, getIPv6AddressStringType } from "./check.ts";
 
 /**
  * Count the number of zero blocks to add in typed array representation
@@ -274,5 +274,12 @@ export function createIPAddressFromString(
     }
   }
 
-  return IPv4Address.fromString(address);
+  switch(getIPv4AddressStringType(address)) {
+    case "in-addr.arpa":
+      return IPv4Address.fromInAddrArpaString(address);
+    case "normal":
+      return IPv4Address.fromString(address);
+    default:
+      throw new Error();
+  }
 }

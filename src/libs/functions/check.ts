@@ -5,6 +5,7 @@ import type {
   AddressVersions,
 } from "../types/address.ts";
 import type { Valid } from "../types/common.ts";
+import { isIPv4StringAddress } from "./common.ts";
 
 /**
  * Verify if the address is correct
@@ -155,5 +156,18 @@ export function getIPv6AddressStringType(
   if (address.includes(":")) {
     return "normal";
   }
+  return null;
+}
+
+export function getIPv4AddressStringType(address: string): "in-addr.arpa" | "normal" | null {
+  const lc = address.toLowerCase();
+
+  if (lc.endsWith(".in-addr.arpa")) {
+    return "in-addr.arpa";
+  }
+  else if(isIPv4StringAddress(address)) {
+    return "normal";
+  }
+
   return null;
 }

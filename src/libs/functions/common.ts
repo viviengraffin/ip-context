@@ -97,7 +97,7 @@ export function hasCidrInString(string: string): boolean {
  * @returns {boolean}
  */
 export function isIPv4StringAddress(address: string): boolean {
-  return address.includes(".");
+  return address.includes(".") && !address.includes(":");
 }
 
 export function addressEquals<T extends AddressVersions>(
