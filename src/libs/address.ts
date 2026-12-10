@@ -182,7 +182,7 @@ export abstract class Address<
    * @returns {number[]} Number array representation of the address
    */
   toNumberArray(): number[] {
-    return Array.from(this.array);
+    return Array.from(this._array);
   }
 
   /**
