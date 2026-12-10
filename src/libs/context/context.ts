@@ -80,7 +80,7 @@ export abstract class Context<Version extends AddressVersions> {
     const { totalBits } = ADDRESS_VERSIONS[this.address.version];
 
     if (this.cidr === totalBits || this.cidr === totalBits - 1) {
-      return this.address;
+      return this.network;
     } else {
       return createAddressFromUint(
         this.address.version,
