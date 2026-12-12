@@ -32,14 +32,14 @@ console.log(ctx.size); // Calcule et récupère la taille du réseau
 console.log(ctx.hosts); // Calcule et récupère le nombre d'adresses IP adressables dans ce réseau
 ```
 
-#### Avec la classe IPv4Context et la méthode statique fromStringWithCidr
+#### Avec la classe IPv4Context et la méthode statique fromString
 
 En savoir plus sur la classe IPv4Context [ici](https://jsr.io/@viviengraffin/ip-context/doc/~/IPv4Context)
 
 ```ts
 import { IPv4Context } from "@viviengraffin/ip-context";
 
-const ctx = IPv4Context.fromStringWithCidr("192.168.1.1/24"); // Utilise la classe IPv4Context pour déterminer directement le type
+const ctx = IPv4Context.fromString("192.168.1.1/24"); // Utilise la classe IPv4Context pour déterminer directement le type
 console.log(ctx.size);
 console.log(ctx.hosts);
 ```

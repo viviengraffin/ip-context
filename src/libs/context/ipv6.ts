@@ -6,6 +6,7 @@ import { extractCidrFromString } from "../functions/parsing.ts";
 import { IPv6Address } from "../ipaddress/index.ts";
 import { generateSubmaskFromHosts } from "../submask/functions.ts";
 import { IPv6Submask } from "../submask/index.ts";
+import type { AddressVersions } from "../types/address.ts";
 import type { IPv6SubmaskContainer } from "../types/containers.ts";
 import { Context } from "./context.ts";
 import { calculateLastAddress } from "./functions.ts";
@@ -15,7 +16,25 @@ import { calculateLastAddress } from "./functions.ts";
  * Provides methods to calculate network, first/last host, and check inclusion.
  */
 export class IPv6Context extends Context<6> {
+  /**
+   * Creates an IPv4Context from a string with CIDR notation.
+   *
+   * @param string - String in format "address/cidr" (for example: "2001:db8::1/24")
+   * @returns {IPv6Context} New IPv6Context instance
+   *
+   * @deprecated Replaced by fromString
+   */
   static override fromStringWithCidr(string: string): IPv6Context {
+    return this.fromString(string);
+  }
+
+  /**
+   * Creates an IPv4Context from a string with CIDR notation.
+   *
+   * @param string - String in format "address/cidr" (for example: "2001:db8::1/24")
+   * @returns {IPv6Context} New IPv6Context instance
+   */
+  static override fromString(string: string): IPv6Context {
     const { address: sAddress, cidr } = extractCidrFromString(string);
     const address = IPv6Address.fromString(sAddress);
     const submask = IPv6Submask.fromCidr(cidr);

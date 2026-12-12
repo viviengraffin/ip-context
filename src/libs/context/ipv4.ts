@@ -10,7 +10,7 @@ import {
 import { IPv4Address } from "../ipaddress/index.ts";
 import { generateSubmaskFromHosts } from "../submask/functions.ts";
 import { IPv4Submask } from "../submask/index.ts";
-import type { IPv4AddressClasses } from "../types/address.ts";
+import type { AddressVersions, IPv4AddressClasses } from "../types/address.ts";
 import type { IPv4SubmaskContainer } from "../types/containers.ts";
 import { Context } from "./context.ts";
 import { calculateLastAddress } from "./functions.ts";
@@ -44,8 +44,20 @@ export class IPv4Context extends Context<4> {
    *
    * @param string - String in format "address/cidr" (for example: "192.168.1.0/24")
    * @returns {IPv4Context} New IPv4Context instance
+   *
+   * @deprecated Replaced by fromString
    */
   static override fromStringWithCidr(string: string): IPv4Context {
+    return this.fromString(string);
+  }
+
+  /**
+   * Creates an IPv4Context from a string with CIDR notation.
+   *
+   * @param string - String in format "address/cidr" (for example: "192.168.1.0/24")
+   * @returns {IPv4Context} New IPv4Context instance
+   */
+  static override fromString(string: string): IPv4Context {
     const { address: sAddress, cidr } = extractCidrFromString(string);
     const address = IPv4Address.fromString(sAddress);
     const submask = IPv4Submask.fromCidr(cidr);

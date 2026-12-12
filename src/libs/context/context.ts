@@ -33,8 +33,21 @@ export abstract class Context<Version extends AddressVersions> {
    * @param _string - String in format "address/cidr" (for example:. "192.168.1.0/24")
    * @returns {Context} New Context instance
    * @throws {Error} If not implemented by subclass
+   *
+   * @deprecated Replaced by fromString
    */
   static fromStringWithCidr(_string: string): Context<AddressVersions> {
+    throw new NonImplementedStaticMethodError();
+  }
+
+  /**
+   * Creates a new Context instance from a string with CIDR notation.
+   *
+   * @param _string - String in format "address/cidr" (for example:. "192.168.1.0/24")
+   * @returns {Context} New Context instance
+   * @throws {Error} If not implemented by subclass
+   */
+  static fromString(_string: string): Context<AddressVersions> {
     throw new NonImplementedStaticMethodError();
   }
 
