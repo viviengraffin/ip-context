@@ -25,9 +25,10 @@ export {
   URLError,
 } from "./libs/error.ts";
 export type { TunnelingMode } from "./libs/tunneling/index.ts";
-export type { Mapped } from "./libs/tunneling/mapped.ts";
-export type { SixToFour } from "./libs/tunneling/6to4.ts";
-export type { Teredo } from "./libs/tunneling/teredo.ts";
+export { Mapped } from "./libs/tunneling/mapped.ts";
+export { SixToFour } from "./libs/tunneling/6to4.ts";
+export { Teredo } from "./libs/tunneling/teredo.ts";
+export { NAT64 } from "./libs/tunneling/nat64.ts";
 export { TUNNELING_MODES } from "./libs/tunneling/object.ts";
 export type { IPURL } from "./libs/ipurl.ts";
 export type {

@@ -40,7 +40,6 @@ export type TunnelingModesObject = {
   MAPPED: typeof Mapped;
   SIX_TO_FOUR: typeof SixToFour;
   TEREDO: typeof Teredo;
-  NAT64: typeof NAT64;
 };
 
 /**
