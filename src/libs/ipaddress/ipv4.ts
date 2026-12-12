@@ -77,8 +77,12 @@ export class IPv4Address extends IPAddress<4> {
    */
   static fromInAddrArpaString(string: string): IPv4Address {
     const lc = string.toLowerCase();
-    if (!lc.endsWith(".in-addr.arpa")) {
-      throw new Error();
+    if (!lc.endsWith(".in-addr.arpa") || lc.length > 28) {
+      throw new IncorrectAddressError({
+        type: "incorrect-format",
+        version: 4,
+        address: string,
+      });
     }
     const parsed = parseIPv4Address(string.substring(0, lc.length - 13));
     const array = reverse(4, parsed);
