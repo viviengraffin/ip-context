@@ -61,6 +61,10 @@ function hasReservedBits(bigint: bigint): boolean {
   return ((bigint >> 56n) & 0xffn) === 0n;
 }
 
+/**
+ * NAT64 IPv6 address conversion mode.
+ * See [RFC 6052](https://tools.ietf.org/html/rfc6052)
+ */
 export class NAT64 implements TunnelingMode {
   static isValid(
     ipv6: IPv6Address,
