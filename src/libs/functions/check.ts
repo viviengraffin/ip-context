@@ -159,13 +159,14 @@ export function getIPv6AddressStringType(
   return null;
 }
 
-export function getIPv4AddressStringType(address: string): "in-addr.arpa" | "normal" | null {
+export function getIPv4AddressStringType(
+  address: string,
+): "in-addr.arpa" | "normal" | null {
   const lc = address.toLowerCase();
 
   if (lc.endsWith(".in-addr.arpa")) {
     return "in-addr.arpa";
-  }
-  else if(isIPv4StringAddress(address)) {
+  } else if (isIPv4StringAddress(address)) {
     return "normal";
   }
 

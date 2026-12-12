@@ -274,7 +274,7 @@ export function createIPAddressFromString(
     }
   }
 
-  switch(getIPv4AddressStringType(address)) {
+  switch (getIPv4AddressStringType(address)) {
     case "in-addr.arpa":
       return IPv4Address.fromInAddrArpaString(address);
     case "normal":

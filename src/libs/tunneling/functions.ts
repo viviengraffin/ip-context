@@ -135,7 +135,10 @@ function validatePrefixLength(cidr: number): boolean {
   return cidr >= 0 && cidr <= 128;
 }
 
-export function getPrefixContext(name: MethodName,prefix: TunnelingPrefix): IPv6Context {
+export function getPrefixContext(
+  name: MethodName,
+  prefix: TunnelingPrefix,
+): IPv6Context {
   switch (typeof prefix) {
     case "string":
       const parts = prefix.split("/");
@@ -190,22 +193,26 @@ export function invalidPrefix(method: MethodName, prefix: IPv6Context): never {
   });
 }
 
-export function throwIfNotIPv4(address: unknown): asserts address is IPv4Address {
-  if(!(address instanceof IPv4Address)) {
+export function throwIfNotIPv4(
+  address: unknown,
+): asserts address is IPv4Address {
+  if (!(address instanceof IPv4Address)) {
     throw new IncorrectAddressError({
-      type:"invalid-type",
+      type: "invalid-type",
       expected: "IPv4Address",
-      variable: address
+      variable: address,
     });
   }
 }
 
-export function throwIfNotIPv6(address: unknown): asserts address is IPv6Address {
-  if(!(address instanceof IPv6Address)) {
+export function throwIfNotIPv6(
+  address: unknown,
+): asserts address is IPv6Address {
+  if (!(address instanceof IPv6Address)) {
     throw new IncorrectAddressError({
-      type:"invalid-type",
-      expected:"IPv6Address",
-      variable: address
+      type: "invalid-type",
+      expected: "IPv6Address",
+      variable: address,
     });
   }
 }

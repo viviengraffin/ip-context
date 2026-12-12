@@ -72,10 +72,10 @@ export type IncorrectAddressErrorDatas =
       prefix: IPv6Context;
     }
   | {
-    type:"invalid-type",
-    expected: "IPv4Address" | "IPv6Address",
-    variable: any
-  };
+      type: "invalid-type";
+      expected: "IPv4Address" | "IPv6Address";
+      variable: any;
+    };
 
 export type MethodName = "nat64";
 
