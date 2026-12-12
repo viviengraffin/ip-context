@@ -8,14 +8,28 @@ import type {
   IPv6AddressContainer,
   IPv6SubmaskContainer,
 } from "../types/containers.ts";
-import { getIPv6AddressStringType } from "./check.ts";
+import { getIPv4AddressStringType, getIPv6AddressStringType } from "./check.ts";
+
+function unexpectedArg(arg: unknown): never {
+  throw new ContextError({
+    type: "unexpected-arg",
+    arg,
+  });
+}
 
 export function getIPv4Address(arg: IPv4AddressContainer): IPv4Address {
   switch (typeof arg) {
     case "number":
       return IPv4Address.fromUint(arg);
     case "string":
-      return IPv4Address.fromString(arg);
+      switch (getIPv4AddressStringType(arg)) {
+        case "in-addr.arpa":
+          return IPv4Address.fromInAddrArpaString(arg);
+        case "normal":
+          return IPv4Address.fromString(arg);
+        default:
+          unexpectedArg(arg);
+      }
     case "object":
       if (Array.isArray(arg) || arg instanceof Uint8Array) {
         return new IPv4Address(arg);
@@ -23,15 +37,9 @@ export function getIPv4Address(arg: IPv4AddressContainer): IPv4Address {
       if (arg instanceof IPv4Address) {
         return arg;
       }
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
     default:
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
   }
 }
 
@@ -57,15 +65,9 @@ export function getIPv6Address(arg: IPv6AddressContainer): IPv6Address {
       if (arg instanceof IPv6Address) {
         return arg;
       }
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
     default:
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
   }
 }
 
@@ -83,15 +85,9 @@ export function getIPv4Submask(arg: IPv4SubmaskContainer): IPv4Submask {
         return arg;
       }
 
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
     default:
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
   }
 }
 
@@ -108,14 +104,8 @@ export function getIPv6Submask(arg: IPv6SubmaskContainer): IPv6Submask {
       if (arg instanceof IPv6Submask) {
         return arg;
       }
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
     default:
-      throw new ContextError({
-        type: "unexpected-arg",
-        arg,
-      });
+      unexpectedArg(arg);
   }
 }
