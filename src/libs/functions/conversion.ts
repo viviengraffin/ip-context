@@ -6,24 +6,27 @@ import type {
 } from "../types/address.ts";
 import { parseBinary, parseHex } from "./parsing.ts";
 
-
 export function hexStringToUint<T extends AddressVersions>(
   version: T,
   hexString: string,
 ): NumberTypeForVersion<T> {
   const { totalBits, numberConstructor, uintLimit } = ADDRESS_VERSIONS[version];
-  const incorrectBinaryStringError = (_value?: any): never =>{
+  const incorrectBinaryStringError = (_value?: any): never => {
     throw new IncorrectAddressError({
       type: "incorrect-binary-string",
       version,
       value: hexString,
     });
-  }
+  };
   if (hexString.length !== totalBits / 4) {
     incorrectBinaryStringError();
   }
   try {
-    const res = parseHex(hexString, numberConstructor, incorrectBinaryStringError);
+    const res = parseHex(
+      hexString,
+      numberConstructor,
+      incorrectBinaryStringError,
+    );
 
     return res as NumberTypeForVersion<T>;
   } catch (_e) {
@@ -47,7 +50,11 @@ export function binaryStringToUint<T extends AddressVersions>(
     incorrectAddressError();
   }
   try {
-    const res = parseBinary(binaryString, numberConstructor, incorrectAddressError);
+    const res = parseBinary(
+      binaryString,
+      numberConstructor,
+      incorrectAddressError,
+    );
 
     return res as NumberTypeForVersion<T>;
   } catch (_e) {

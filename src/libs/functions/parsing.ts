@@ -16,7 +16,12 @@ import type {
   NumberConstructorForVersion,
   NumberTypeForVersion,
 } from "../types/address.ts";
-import type { NumberConstructors, NumberTypeForConstructor, ParseThrowFunction, ParseUrlResult } from "../types/common.ts";
+import type {
+  NumberConstructors,
+  NumberTypeForConstructor,
+  ParseThrowFunction,
+  ParseUrlResult,
+} from "../types/common.ts";
 import { getIPv4AddressStringType, getIPv6AddressStringType } from "./check.ts";
 
 /**
@@ -101,13 +106,10 @@ export function parseIPv6Address(
         res[index++] = 0;
       }
     } else {
-     const parsed = parseHex(part, Number, throwError);
+      const parsed = parseHex(part, Number, throwError);
 
-      if(
-        parsed<0 ||
-        parsed>65535
-      ) {
-        throwError(parsed)
+      if (parsed < 0 || parsed > 65535) {
+        throwError(parsed);
       }
 
       res[index++] = parsed;
@@ -117,26 +119,26 @@ export function parseIPv6Address(
   return getArray ? Array.from(res) : res;
 }
 
-function incorrectIPv6Item(address: string): (value: any)=>never {
-  return (value)=>{
+function incorrectIPv6Item(address: string): (value: any) => never {
+  return (value) => {
     throw new IncorrectAddressError({
-        type:"incorrect-item",
-        version: 6,
-        item: value,
-        address
+      type: "incorrect-item",
+      version: 6,
+      item: value,
+      address,
     });
-  }
+  };
 }
 
-function incorrectIPv4Item(address: string): (value: any)=>never {
-  return (value)=>{
+function incorrectIPv4Item(address: string): (value: any) => never {
+  return (value) => {
     throw new IncorrectAddressError({
-      type:"incorrect-item",
+      type: "incorrect-item",
       version: 4,
       item: value,
-      address
+      address,
     });
-  }
+  };
 }
 
 /**
@@ -166,10 +168,7 @@ export function parseIPv4Address(
   for (let i = 0; i < splittedAddress.length; i++) {
     const nItem = parseInteger(splittedAddress[i], Number, throwError);
 
-    if(
-      nItem<0 ||
-      nItem > 255
-    ) {
+    if (nItem < 0 || nItem > 255) {
       throwError(nItem);
     }
 
@@ -233,9 +232,9 @@ export function parseUrl<Version extends AddressVersions>(
 
 function invalidCidr(cidr: any): never {
   throw new ContextError({
-    type:"invalid-cidr",
+    type: "invalid-cidr",
     cidr,
-  })
+  });
 }
 
 /**
@@ -305,27 +304,30 @@ export function createIPAddressFromString(
   }
 }
 
-const checks: Map<NumberConstructors, (value: number | bigint)=>boolean> = new Map();
-checks.set(Number, (value: number | bigint)=>!Number.isInteger(value) || Number.isNaN(value));
-checks.set(BigInt, ()=>false);
+const checks: Map<NumberConstructors, (value: number | bigint) => boolean> =
+  new Map();
+checks.set(
+  Number,
+  (value: number | bigint) => !Number.isInteger(value) || Number.isNaN(value),
+);
+checks.set(BigInt, () => false);
 
 function parse<T extends NumberConstructors>(
   regex: RegExp,
   string: string,
   numberConstructor: T,
   personalizedError: ParseThrowFunction<T>,
-  prefix: string = ""
+  prefix: string = "",
 ): NumberTypeForConstructor<T> {
-  if(!regex.test(string)) {
+  if (!regex.test(string)) {
     personalizedError(string);
   }
 
   let res: NumberTypeForConstructor<T>;
 
   try {
-    res = numberConstructor(prefix+string) as NumberTypeForConstructor<T>;
-  }
-  catch {
+    res = numberConstructor(prefix + string) as NumberTypeForConstructor<T>;
+  } catch {
     personalizedError(string);
   }
 
@@ -339,7 +341,9 @@ function parse<T extends NumberConstructors>(
 export function parseInteger<T extends NumberConstructors>(
   string: string,
   numberConstructor: T,
-  personalizedError: ParseThrowFunction<T> = (value)=>{throw new Error(`"${value}" is not an integer`)}
+  personalizedError: ParseThrowFunction<T> = (value) => {
+    throw new Error(`"${value}" is not an integer`);
+  },
 ): NumberTypeForConstructor<T> {
   return parse(INT_REGEX, string, numberConstructor, personalizedError);
 }
@@ -347,7 +351,9 @@ export function parseInteger<T extends NumberConstructors>(
 export function parseHex<T extends NumberConstructors>(
   value: string,
   numberConstructor: T,
-  personalizedError: ParseThrowFunction<T> = (value)=>{throw new Error(`"${value}" is not an hexadecimal value`);}
+  personalizedError: ParseThrowFunction<T> = (value) => {
+    throw new Error(`"${value}" is not an hexadecimal value`);
+  },
 ): NumberTypeForConstructor<T> {
   return parse(HEX_REGEX, value, numberConstructor, personalizedError, "0x");
 }
@@ -355,7 +361,9 @@ export function parseHex<T extends NumberConstructors>(
 export function parseBinary<T extends NumberConstructors>(
   value: string,
   numberConstructor: T,
-  personalizedError: ParseThrowFunction<T> = (value)=>{throw new Error(`"${value}" is not a binary value`);}
+  personalizedError: ParseThrowFunction<T> = (value) => {
+    throw new Error(`"${value}" is not a binary value`);
+  },
 ): NumberTypeForConstructor<T> {
   return parse(BINARY_REGEX, value, numberConstructor, personalizedError, "0b");
 }

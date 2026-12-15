@@ -46,6 +46,9 @@ export type Valid<T> =
 
 export type NumberConstructors = NumberConstructor | BigIntConstructor;
 
-export type NumberTypeForConstructor<Constructor extends NumberConstructors> = Constructor extends NumberConstructor ? number : bigint;
+export type NumberTypeForConstructor<Constructor extends NumberConstructors> =
+  Constructor extends NumberConstructor ? number : bigint;
 
-export type ParseThrowFunction<Constructor extends NumberConstructors> = (value: string | NumberTypeForConstructor<Constructor>)=>never;
+export type ParseThrowFunction<Constructor extends NumberConstructors> = (
+  value: string | NumberTypeForConstructor<Constructor>,
+) => never;
