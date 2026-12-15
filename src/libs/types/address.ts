@@ -69,6 +69,9 @@ export type AddressArrayForVersion<Version extends AddressVersions> =
 export type NumberTypeForVersion<Version extends AddressVersions> =
   Version extends 4 ? number : bigint;
 
+export type NumberConstructorForVersion<Version extends AddressVersions> = 
+  Version extends 4 ? NumberConstructor : BigIntConstructor;
+
 /**
  * The class representing the IP address for this version
  */

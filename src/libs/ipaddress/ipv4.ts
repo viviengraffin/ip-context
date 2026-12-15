@@ -84,7 +84,7 @@ export class IPv4Address extends IPAddress<4> {
         address: string,
       });
     }
-    const parsed = parseIPv4Address(string.substring(0, lc.length - 13));
+    const parsed = parseIPv4Address(lc.substring(0, lc.length - 13));
     const array = reverse(4, parsed);
 
     return new IPv4Address(array);

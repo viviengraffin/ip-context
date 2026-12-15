@@ -4,36 +4,30 @@ import type {
   AddressVersions,
   NumberTypeForVersion,
 } from "../types/address.ts";
+import { parseBinary, parseHex } from "./parsing.ts";
+
 
 export function hexStringToUint<T extends AddressVersions>(
   version: T,
   hexString: string,
 ): NumberTypeForVersion<T> {
-  const { totalBits, numberConstructor } = ADDRESS_VERSIONS[version];
-  if (hexString.length !== totalBits / 4) {
+  const { totalBits, numberConstructor, uintLimit } = ADDRESS_VERSIONS[version];
+  const incorrectBinaryStringError = (_value?: any): never =>{
     throw new IncorrectAddressError({
       type: "incorrect-binary-string",
       version,
       value: hexString,
     });
   }
+  if (hexString.length !== totalBits / 4) {
+    incorrectBinaryStringError();
+  }
   try {
-    const res = numberConstructor("0x" + hexString);
-    if (typeof res === "number" && !Number.isInteger(res)) {
-      throw new IncorrectAddressError({
-        type: "incorrect-binary-string",
-        version,
-        value: hexString,
-      });
-    }
+    const res = parseHex(hexString, numberConstructor, incorrectBinaryStringError);
 
     return res as NumberTypeForVersion<T>;
   } catch (_e) {
-    throw new IncorrectAddressError({
-      type: "incorrect-binary-string",
-      version,
-      value: hexString,
-    });
+    incorrectBinaryStringError();
   }
 }
 
@@ -42,30 +36,22 @@ export function binaryStringToUint<T extends AddressVersions>(
   binaryString: string,
 ): NumberTypeForVersion<T> {
   const { totalBits, numberConstructor } = ADDRESS_VERSIONS[version];
-  if (binaryString.length !== totalBits) {
+  const incorrectAddressError = (_value?: any): never => {
     throw new IncorrectAddressError({
       type: "incorrect-binary-string",
       version: version,
       value: binaryString,
     });
+  };
+  if (binaryString.length !== totalBits) {
+    incorrectAddressError();
   }
   try {
-    const res = numberConstructor("0b" + binaryString);
-    if (typeof res === "number" && isNaN(res)) {
-      throw new IncorrectAddressError({
-        type: "incorrect-binary-string",
-        version: version,
-        value: binaryString,
-      });
-    }
+    const res = parseBinary(binaryString, numberConstructor, incorrectAddressError);
 
     return res as NumberTypeForVersion<T>;
   } catch (_e) {
-    throw new IncorrectAddressError({
-      type: "incorrect-binary-string",
-      version,
-      value: binaryString,
-    });
+    incorrectAddressError();
   }
 }
 

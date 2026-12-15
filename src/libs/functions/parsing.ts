@@ -1,4 +1,7 @@
 import {
+  BINARY_REGEX,
+  HEX_REGEX,
+  INT_REGEX,
   IPv4_ITEM_REGEX,
   IPv6_ITEM_REGEX,
   URL_IPv4_REGEXP,
@@ -10,8 +13,10 @@ import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
 import type {
   AddressVersions,
   ExtractCidrFromStringResult,
+  NumberConstructorForVersion,
+  NumberTypeForVersion,
 } from "../types/address.ts";
-import type { ParseUrlResult } from "../types/common.ts";
+import type { NumberConstructors, NumberTypeForConstructor, ParseThrowFunction, ParseUrlResult } from "../types/common.ts";
 import { getIPv4AddressStringType, getIPv6AddressStringType } from "./check.ts";
 
 /**
@@ -84,6 +89,8 @@ export function parseIPv6Address(
     nbZeroToAdd += 1;
   }
 
+  const throwError = incorrectIPv6Item(address);
+
   let index = 0;
 
   for (let i = 0; i < parts.length; i++) {
@@ -94,25 +101,42 @@ export function parseIPv6Address(
         res[index++] = 0;
       }
     } else {
-      const parsed = parseInt(part, 16);
-      if (
-        !IPv6_ITEM_REGEX.test(part) ||
-        isNaN(parsed) ||
-        parsed < 0 ||
-        parsed > 65535
+     const parsed = parseHex(part, Number, throwError);
+
+      if(
+        parsed<0 ||
+        parsed>65535
       ) {
-        throw new IncorrectAddressError({
-          type: "incorrect-item",
-          version: 6,
-          item: parsed,
-          address,
-        });
+        throwError(parsed)
       }
+
       res[index++] = parsed;
     }
   }
 
   return getArray ? Array.from(res) : res;
+}
+
+function incorrectIPv6Item(address: string): (value: any)=>never {
+  return (value)=>{
+    throw new IncorrectAddressError({
+        type:"incorrect-item",
+        version: 6,
+        item: value,
+        address
+    });
+  }
+}
+
+function incorrectIPv4Item(address: string): (value: any)=>never {
+  return (value)=>{
+    throw new IncorrectAddressError({
+      type:"incorrect-item",
+      version: 4,
+      item: value,
+      address
+    });
+  }
 }
 
 /**
@@ -136,22 +160,19 @@ export function parseIPv4Address(
     });
   }
 
+  const throwError = incorrectIPv4Item(address);
+
   const res = new Uint8Array(4);
   for (let i = 0; i < splittedAddress.length; i++) {
-    const nItem = Number(splittedAddress[i]);
-    if (
-      !IPv4_ITEM_REGEX.test(splittedAddress[i]) ||
-      !Number.isInteger(nItem) ||
-      nItem < 0 ||
+    const nItem = parseInteger(splittedAddress[i], Number, throwError);
+
+    if(
+      nItem<0 ||
       nItem > 255
     ) {
-      throw new IncorrectAddressError({
-        type: "incorrect-item",
-        version: 4,
-        item: nItem,
-        address,
-      });
+      throwError(nItem);
     }
+
     res[i] = nItem;
   }
 
@@ -210,6 +231,13 @@ export function parseUrl<Version extends AddressVersions>(
   };
 }
 
+function invalidCidr(cidr: any): never {
+  throw new ContextError({
+    type:"invalid-cidr",
+    cidr,
+  })
+}
+
 /**
  * extract cidr and the address from a stringWithCidr representation
  * @param stringWithCidr ip with cidr reprensentation (for example: "192.168.1.0/24")
@@ -227,14 +255,7 @@ export function extractCidrFromString(
     });
   }
 
-  const cidr = Number(splittedString[1]);
-
-  if (!Number.isInteger(cidr)) {
-    throw new ContextError({
-      type: "invalid-cidr",
-      cidr,
-    });
-  }
+  const cidr = parseInteger(splittedString[1], Number, invalidCidr);
 
   return {
     address: splittedString[0],
@@ -282,4 +303,58 @@ export function createIPAddressFromString(
     default:
       throw new Error();
   }
+}
+
+function parse<T extends NumberConstructors>(
+  regex: RegExp,
+  string: string,
+  numberConstructor: T,
+  personalizedError: ParseThrowFunction<T>,
+  prefix: string = ""
+): NumberTypeForConstructor<T> {
+    if(!regex.test(string)) {
+    personalizedError(string);
+  }
+
+  try {
+    const res = numberConstructor(prefix+string);
+    if (
+        typeof res === "string" &&
+        (
+          !Number.isInteger(res) ||
+          Number.isNaN(res)
+        )
+    ) {
+      personalizedError(res);
+    }
+
+    return res as (T extends NumberConstructor ? number : bigint);
+  }
+  catch {
+    personalizedError(string);
+  }
+}
+
+export function parseInteger<T extends NumberConstructors>(
+  string: string,
+  numberConstructor: T,
+  personalizedError: ParseThrowFunction<T> = (value)=>{throw new Error(`"${value}" is not an integer`)}
+): NumberTypeForConstructor<T> {
+  return parse(INT_REGEX, string, numberConstructor, personalizedError);
+}
+
+export function parseHex<T extends NumberConstructors>(
+  value: string,
+  numberConstructor: T,
+  personalizedError: ParseThrowFunction<T> = (value)=>{throw new Error(`"${value}" is not an hexadecimal value`);}
+): NumberTypeForConstructor<T> {
+  return parse(HEX_REGEX, value, numberConstructor, personalizedError, "0x");
+}
+
+export function parseBinary<T extends NumberConstructors>(
+  value: string,
+  numberConstructor: T,
+  personalizedError: ParseThrowFunction<T> = (value)=>{throw new Error(`"${value}" is not a binary value`);}
+): NumberTypeForConstructor<T> {
+  return parse(BINARY_REGEX, value, numberConstructor, personalizedError, "0b");
 }
