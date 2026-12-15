@@ -305,6 +305,10 @@ export function createIPAddressFromString(
   }
 }
 
+const checks: Map<NumberConstructors, (value: number | bigint)=>boolean> = new Map();
+checks.set(Number, (value: number | bigint)=>!Number.isInteger(value) || Number.isNaN(value));
+checks.set(BigInt, ()=>false);
+
 function parse<T extends NumberConstructors>(
   regex: RegExp,
   string: string,
@@ -312,27 +316,24 @@ function parse<T extends NumberConstructors>(
   personalizedError: ParseThrowFunction<T>,
   prefix: string = ""
 ): NumberTypeForConstructor<T> {
-    if(!regex.test(string)) {
+  if(!regex.test(string)) {
     personalizedError(string);
   }
 
-  try {
-    const res = numberConstructor(prefix+string);
-    if (
-        typeof res === "string" &&
-        (
-          !Number.isInteger(res) ||
-          Number.isNaN(res)
-        )
-    ) {
-      personalizedError(res);
-    }
+  let res: NumberTypeForConstructor<T>;
 
-    return res as (T extends NumberConstructor ? number : bigint);
+  try {
+    res = numberConstructor(prefix+string) as NumberTypeForConstructor<T>;
   }
   catch {
     personalizedError(string);
   }
+
+  if (checks.get(numberConstructor)(res)) {
+    personalizedError(res);
+  }
+
+  return res;
 }
 
 export function parseInteger<T extends NumberConstructors>(
