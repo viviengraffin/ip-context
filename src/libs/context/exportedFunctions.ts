@@ -137,20 +137,8 @@ export function contextWithHosts(
   const address = createIPAddressFromString(ip);
 
   if (address instanceof IPv4Address) {
-    if (typeof hosts !== "number") {
-      throw new ContextError({
-        type: "invalid-hosts-number",
-        value: hosts,
-      });
-    }
-    return new IPv4Context(address, IPv4Submask.fromHosts(hosts));
+    return new IPv4Context(address, IPv4Submask.fromHosts(Number(hosts)));
   } else {
-    if (typeof hosts !== "bigint") {
-      throw new ContextError({
-        type: "invalid-hosts-number",
-        value: hosts,
-      });
-    }
-    return new IPv6Context(address, IPv6Submask.fromHosts(hosts));
+    return new IPv6Context(address, IPv6Submask.fromHosts(BigInt(hosts)));
   }
 }
