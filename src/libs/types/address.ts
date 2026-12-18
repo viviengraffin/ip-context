@@ -43,6 +43,8 @@ export type AddressVersionDefinition = {
   readonly numberConstructor: typeof Number | typeof BigInt;
   /** Uint limit */
   readonly uintLimit: number | bigint;
+
+  readonly maxHosts: number | bigint;
 };
 
 /**

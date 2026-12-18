@@ -21,6 +21,7 @@ export const ADDRESS_VERSIONS = {
     uintLimit: 4_294_967_295,
     arrayConstructor: Uint8Array,
     numberConstructor: Number,
+    maxHosts: 4_294_967_296,
   },
   6: {
     arrayLength: 8,
@@ -30,6 +31,7 @@ export const ADDRESS_VERSIONS = {
     uintLimit: 340_282_366_920_938_463_463_374_607_431_768_211_455n,
     arrayConstructor: Uint16Array,
     numberConstructor: BigInt,
+    maxHosts: 340_282_366_920_938_463_463_374_607_431_768_211_456n,
   },
 } as const satisfies Record<AddressVersions, AddressVersionDefinition>;
 

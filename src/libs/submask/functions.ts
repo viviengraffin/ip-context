@@ -7,7 +7,6 @@ import type {
 } from "../types/address.ts";
 import type {
   GenerateSubmaskFromHostsResult,
-  NumberTypes,
 } from "../types/common.ts";
 
 /**
@@ -66,11 +65,7 @@ export function generateSubmaskFromHosts<T extends AddressVersions>(
   AddressArrayForVersion<T>,
   NumberTypeForVersion<T>
 > {
-  const { totalBits } = ADDRESS_VERSIONS[version];
-  const maxHosts = (
-    version === 4 ? Number(1n << BigInt(totalBits)) : 1n << BigInt(totalBits)
-  ) as NumberTypeForVersion<T>;
-  const diff = (version === 4 ? 2 : 1n) as NumberTypeForVersion<T>;
+  const { totalBits, maxHosts } = ADDRESS_VERSIONS[version];
 
   if (hosts < 0 || hosts > maxHosts) {
     throw new ContextError({
@@ -81,7 +76,7 @@ export function generateSubmaskFromHosts<T extends AddressVersions>(
 
   for (let cidr = totalBits; cidr >= 0; cidr--) {
     const size = getSizeFromCidr(version, cidr);
-    const availableHosts: NumberTypes = size - diff;
+    const availableHosts = getHostsFromSizeAndCidr(version, size, cidr);
 
     if (availableHosts >= hosts) {
       return {
