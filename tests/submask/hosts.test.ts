@@ -23,3 +23,39 @@ testSubmask<6>(
   IPv6Submask.fromCidr(64).array,
   false,
 );
+
+testSubmask<4>(
+  "IPv4Submask.fromHosts(0) and cidr 32",
+  IPv4Submask.fromHosts(0),
+  IPv4Submask.fromCidr(32).array,
+);
+
+testSubmask<6>(
+  "IPv6Submask.fromHosts(0n) and cidr 128",
+  IPv6Submask.fromHosts(0n),
+  IPv6Submask.fromCidr(128).array,
+);
+
+testSubmask<4>(
+  "IPv4Submask.fromHosts(1) and cidr 32",
+  IPv4Submask.fromHosts(1),
+  IPv4Submask.fromCidr(32).array,
+);
+
+testSubmask<6>(
+  "IPv6Submask.fromHosts(1n) and cidr 128",
+  IPv6Submask.fromHosts(1n),
+  IPv6Submask.fromCidr(128).array,
+);
+
+testSubmask<4>(
+  "IPv4Submask.fromHosts(2) and cidr 31",
+  IPv4Submask.fromHosts(2),
+  IPv4Submask.fromCidr(31).array,
+);
+
+testSubmask<6>(
+  "IPv6Submask.fromHosts and cidr 126",
+  IPv6Submask.fromHosts(2n),
+  IPv6Submask.fromCidr(126).array,
+);
