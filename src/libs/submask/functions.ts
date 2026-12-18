@@ -5,9 +5,7 @@ import type {
   AddressVersions,
   NumberTypeForVersion,
 } from "../types/address.ts";
-import type {
-  GenerateSubmaskFromHostsResult,
-} from "../types/common.ts";
+import type { GenerateSubmaskFromHostsResult } from "../types/common.ts";
 
 /**
  * Calculates the number of available hosts for a given CIDR and IP version.
