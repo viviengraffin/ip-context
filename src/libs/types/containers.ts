@@ -13,6 +13,7 @@ export type Container<
   | string
   | number[]
   | AddressArrayForVersion<Version>
+  | bigint
   | (Submask extends true
       ? number | SubmaskForVersion<Version>
       : NumberTypeForVersion<Version> | IPAddressTypeForVersion<Version>);

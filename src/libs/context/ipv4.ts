@@ -8,9 +8,8 @@ import {
   parseIPv4Address,
 } from "../functions/parsing.ts";
 import { IPv4Address } from "../ipaddress/index.ts";
-import { generateSubmaskFromHosts } from "../submask/functions.ts";
 import { IPv4Submask } from "../submask/index.ts";
-import type { AddressVersions, IPv4AddressClasses } from "../types/address.ts";
+import type { IPv4AddressClasses } from "../types/address.ts";
 import type { IPv4SubmaskContainer } from "../types/containers.ts";
 import { Context } from "./context.ts";
 import { calculateLastAddress } from "./functions.ts";
@@ -120,6 +119,13 @@ export class IPv4Context extends Context<4> {
    */
   next(cidr: number): IPv4Context;
   /**
+   * Returns the next IPv4 subnet in sequence using the bigint representation.
+   * 
+   * @param bigint - The subnet mask in bigint representation
+   * @returns The next IPv4 context.
+   */
+  next(bigint: bigint): IPv4Context;
+  /**
    * Returns the next IPv4 subnet in sequence using the specified subnet mask.
    *
    * @param submask - The IPv4 subnet mask.
@@ -158,8 +164,7 @@ export class IPv4Context extends Context<4> {
    * @returns The next IPv4 context with a subnet mask sized for the specified number of hosts.
    */
   nextWithHosts(hosts: number): IPv4Context {
-    const { submask } = generateSubmaskFromHosts(4, hosts);
-    return next(4, IPv4Context, this, this.broadcast, new IPv4Submask(submask));
+    return next(4, IPv4Context, this, this.broadcast, IPv4Submask.fromHosts(hosts));
   }
 
   /**
@@ -233,8 +238,6 @@ export class IPv4Context extends Context<4> {
    * @returns The previous IPv4 context with a subnet mask sized for the specified number of hosts.
    */
   prevWithHosts(hosts: number): IPv4Context {
-    const { submask } = generateSubmaskFromHosts(4, hosts);
-
-    return prev(4, IPv4Context, this, this.network, new IPv4Submask(submask));
+    return prev(4, IPv4Context, this, this.network, IPv4Submask.fromHosts(hosts));
   }
 }

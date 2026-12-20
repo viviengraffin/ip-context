@@ -21,6 +21,8 @@ export function getIPv4Address(arg: IPv4AddressContainer): IPv4Address {
   switch (typeof arg) {
     case "number":
       return IPv4Address.fromUint(arg);
+    case "bigint":
+      return IPv4Address.fromBigInt(arg);
     case "string":
       switch (getIPv4AddressStringType(arg)) {
         case "in-addr.arpa":
@@ -75,6 +77,8 @@ export function getIPv4Submask(arg: IPv4SubmaskContainer): IPv4Submask {
   switch (typeof arg) {
     case "string":
       return IPv4Submask.fromString(arg);
+    case "bigint":
+      return IPv4Submask.fromBigInt(arg);
     case "number":
       return IPv4Submask.fromCidr(arg);
     case "object":
@@ -97,6 +101,8 @@ export function getIPv6Submask(arg: IPv6SubmaskContainer): IPv6Submask {
       return IPv6Submask.fromString(arg);
     case "number":
       return IPv6Submask.fromCidr(arg);
+    case "bigint":
+      return IPv6Submask.fromBigInt(arg);
     case "object":
       if (Array.isArray(arg) || arg instanceof Uint16Array) {
         return new IPv6Submask(arg);

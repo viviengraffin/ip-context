@@ -6,7 +6,6 @@ import { extractCidrFromString } from "../functions/parsing.ts";
 import { IPv6Address } from "../ipaddress/index.ts";
 import { generateSubmaskFromHosts } from "../submask/functions.ts";
 import { IPv6Submask } from "../submask/index.ts";
-import type { AddressVersions } from "../types/address.ts";
 import type { IPv6SubmaskContainer } from "../types/containers.ts";
 import { Context } from "./context.ts";
 import { calculateLastAddress } from "./functions.ts";
@@ -67,6 +66,13 @@ export class IPv6Context extends Context<6> {
    * @returns The next IPv6 context.
    */
   next(cidr: number): IPv6Context;
+  /**
+   * Returns the next IPv6 subnet in sequence using the bigint representation
+   * 
+   * @param bigint - The subnet mask in bigint representation
+   * @returns The next IPv6 context.
+   */
+  next(bigint: bigint): IPv6Context
   /**
    * Returns the next IPv6 subnet in sequence using the specified subnet mask.
    *

@@ -7,7 +7,9 @@ import { getIPv4Address, getIPv6Address } from "../functions/containers.ts";
 import { and, andUint } from "../functions/operation.ts";
 import { toUint } from "../functions/uint.ts";
 import type {
+  AddressArrayForVersion,
   AddressVersions,
+  ContextTypeForVersion,
   IPAddressTypeForVersion,
   NumberTypeForVersion,
   SubmaskTypeForVersion,
@@ -16,6 +18,7 @@ import type {
   AddressContainerForVersion,
   IPv4AddressContainer,
   IPv6AddressContainer,
+  SubmaskContainerForVersion,
 } from "../types/containers.ts";
 
 /**
@@ -179,6 +182,17 @@ export abstract class Context<Version extends AddressVersions> {
     return true;
   }
 
+  abstract next(): ContextTypeForVersion<Version>;
+  abstract next(cidr: number): ContextTypeForVersion<Version>;
+  abstract next(bigint: bigint): ContextTypeForVersion<Version>;
+  abstract next(submask: string): ContextTypeForVersion<Version>;
+  abstract next(submask: SubmaskTypeForVersion<Version>): ContextTypeForVersion<Version>;
+  abstract next(array: number[] | AddressArrayForVersion<Version>): ContextTypeForVersion<Version>;
+  abstract next(arg?: SubmaskContainerForVersion<Version>): ContextTypeForVersion<Version>;
+
+
+  abstract nextAddress(host?: boolean): this;
+
   /**
    * Get the previous address in this context
    *
@@ -195,4 +209,12 @@ export abstract class Context<Version extends AddressVersions> {
 
     return this;
   }
+
+  abstract prev(): ContextTypeForVersion<Version>;
+  abstract prev(cidr: number): ContextTypeForVersion<Version>;
+  abstract prev(bigint: bigint): ContextTypeForVersion<Version>;
+  abstract prev(submask: string): ContextTypeForVersion<Version>;
+  abstract prev(submask: SubmaskTypeForVersion<Version>): ContextTypeForVersion<Version>;
+  abstract prev(array: number[] | AddressArrayForVersion<Version>): ContextTypeForVersion<Version>;
+  abstract prev(arg?: SubmaskContainerForVersion<Version>): ContextTypeForVersion<Version>;
 }
