@@ -60,16 +60,6 @@ export const CIDR_TO_MASK = {
   6: createSubmaskArrays(6),
 } as const satisfies Record<AddressVersions, Array<AddressArrays>>;
 
-/**
- * Regexp of forbidden chars for IP address string
- *
- * @constant {Record<AddressVersions,RegExp>}
- */
-export const FORBIDDEN_CHARS = {
-  4: /[-+^*:/]/,
-  6: /[-+^*./g-zG-Z]/,
-} as const satisfies Record<AddressVersions, RegExp>;
-
 export const IPv4_CLASS_TO_SUBMASK = {
   A: CIDR_TO_MASK[4][8],
   B: CIDR_TO_MASK[4][16],
