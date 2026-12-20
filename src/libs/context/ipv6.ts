@@ -137,6 +137,13 @@ export class IPv6Context extends Context<6> {
    */
   prev(cidr: number): IPv6Context;
   /**
+   * Returns the previous IPv6 subnet in sequence using the specified subnet mask in bigint representation
+   * 
+   * @param bigint - The subnet mask in bigint representation
+   * @returns The previous IPv6 context
+   */
+  prev(bigint: bigint): IPv6Context;
+  /**
    * Returns the previous IPv6 subnet in sequence using the specified subnet mask.
    *
    * @param submask - The subnet mask in string notation.

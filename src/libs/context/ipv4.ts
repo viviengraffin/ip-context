@@ -200,6 +200,13 @@ export class IPv4Context extends Context<4> {
    */
   prev(cidr: number): IPv4Context;
   /**
+   * Returns the previous IPv4 subnet in sequence using the specified subnet mask in bigint representation
+   * 
+   * @param bigint - The subnet mask in bigint representation
+   * @returns The previous IPv4 context.
+   */
+  prev(bigint: number): IPv4Context;
+  /**
    * Returns the previous IPv4 subnet in sequence using the specified subnet mask.
    *
    * @param submask - The IPv4 subnet mask.
