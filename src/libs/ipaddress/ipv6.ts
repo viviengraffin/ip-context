@@ -402,6 +402,8 @@ export class IPv6Address extends IPAddress<6> {
    * @param conversionMode - Conversion mode (for example: "mapped", "6to4", "teredo", "auto")
    * @param params - Optional parameters for the conversion (for example: 6rd prefix)
    * @returns {boolean} True if the address is tunneling an IPv4 address, false otherwise
+   * 
+   * @deprecated
    */
   isIPv4Tunneling<T extends TunnelingModes>(conversionMode: T): boolean {
     return conversionMode.isValid(this);
