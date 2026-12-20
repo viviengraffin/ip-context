@@ -1,5 +1,6 @@
 import { ADDRESS_VERSIONS, CIDR_TO_MASK } from "../const.ts";
 import { ContextError } from "../error.ts";
+import { toUint } from "../functions/uint.ts";
 import type {
   AddressArrayForVersion,
   AddressVersions,
@@ -40,12 +41,9 @@ export function getSizeFromCidr<T extends AddressVersions>(
   cidr: number,
 ): NumberTypeForVersion<T> {
   const { totalBits } = ADDRESS_VERSIONS[version];
-  const uIntTotalBits = BigInt(totalBits);
-  const uIntCidr = BigInt(cidr);
-  const res = 1n << (uIntTotalBits - uIntCidr);
-  return version === 4
-    ? (Number(res) as NumberTypeForVersion<T>)
-    : (res as NumberTypeForVersion<T>);
+  const uIntTotalBits = toUint(version, totalBits);
+  const uIntCidr = toUint(version, cidr);
+  return (toUint(version, 2) ** (uIntTotalBits - uIntCidr)) as NumberTypeForVersion<T>;
 }
 
 /**
@@ -79,7 +77,7 @@ export function generateSubmaskFromHosts<T extends AddressVersions>(
     if (availableHosts >= hosts) {
       return {
         submask: generateSubmaskFromCidr(version, cidr),
-        hosts: availableHosts as NumberTypeForVersion<T>,
+        hosts: availableHosts,
         size,
         cidr,
       };
