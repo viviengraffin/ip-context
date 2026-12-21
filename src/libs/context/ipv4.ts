@@ -2,7 +2,7 @@ import { ADDRESS_VERSIONS } from "../const.ts";
 import { memoize } from "../decorators/memoize.ts";
 import { nextAddressInContext } from "../functions/buildAddresses.ts";
 import { next, prev } from "../functions/buildContexts.ts";
-import { getIPv4Submask } from "../functions/containers.ts";
+import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
 import {
   extractCidrFromString,
   parseIPv4Address,
@@ -10,7 +10,7 @@ import {
 import { IPv4Address } from "../ipaddress/index.ts";
 import { IPv4Submask } from "../submask/index.ts";
 import type { IPv4AddressClasses } from "../types/address.ts";
-import type { IPv4SubmaskContainer } from "../types/containers.ts";
+import type { IPv4AddressContainer, IPv4SubmaskContainer } from "../types/containers.ts";
 import { Context } from "./context.ts";
 import { calculateLastAddress } from "./functions.ts";
 
@@ -22,20 +22,18 @@ export class IPv4Context extends Context<4> {
   /**
    * Creates an IPv4Context from an address and its class (A, B, C).
    *
-   * @param address - IPv4 address or string
+   * @param address - IPv4 address, string, number, bigint or array representation
    * @returns {IPv4Context | null} New IPv4Context instance, or null if class is invalid
    */
-  static fromClass(address: IPv4Address | string): IPv4Context | null {
-    if (typeof address === "string") {
-      address = new IPv4Address(parseIPv4Address(address));
-    }
-    const mask = IPv4Submask.fromClass(address.class);
+  static fromClass(address: IPv4AddressContainer): IPv4Context | null {
+    const cAddress = getIPv4Address(address);
+    const mask = IPv4Submask.fromClass(cAddress.class);
 
     if (mask === null) {
       return null;
     }
 
-    return new IPv4Context(address, mask);
+    return new IPv4Context(cAddress, mask);
   }
 
   /**
