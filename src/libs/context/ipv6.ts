@@ -67,11 +67,11 @@ export class IPv6Context extends Context<6> {
   next(cidr: number): IPv6Context;
   /**
    * Returns the next IPv6 subnet in sequence using the bigint representation
-   * 
+   *
    * @param bigint - The subnet mask in bigint representation
    * @returns The next IPv6 context.
    */
-  next(bigint: bigint): IPv6Context
+  next(bigint: bigint): IPv6Context;
   /**
    * Returns the next IPv6 subnet in sequence using the specified subnet mask.
    *
@@ -104,7 +104,13 @@ export class IPv6Context extends Context<6> {
    * @returns The next IPv6 context with a subnet mask sized for the specified number of hosts.
    */
   nextWithHosts(hosts: bigint): IPv6Context {
-    return next(6, IPv6Context, this, this.lastHost, IPv6Submask.fromHosts(hosts));
+    return next(
+      6,
+      IPv6Context,
+      this,
+      this.lastHost,
+      IPv6Submask.fromHosts(hosts),
+    );
   }
 
   /**
@@ -136,7 +142,7 @@ export class IPv6Context extends Context<6> {
   prev(cidr: number): IPv6Context;
   /**
    * Returns the previous IPv6 subnet in sequence using the specified subnet mask in bigint representation
-   * 
+   *
    * @param bigint - The subnet mask in bigint representation
    * @returns The previous IPv6 context
    */
@@ -173,6 +179,12 @@ export class IPv6Context extends Context<6> {
    * @returns The previous IPv6 context with a subnet mask sized for the specified number of hosts.
    */
   prevWithHosts(hosts: bigint): IPv6Context {
-    return prev(6, IPv6Context, this, this.network, IPv6Submask.fromHosts(hosts));
+    return prev(
+      6,
+      IPv6Context,
+      this,
+      this.network,
+      IPv6Submask.fromHosts(hosts),
+    );
   }
 }

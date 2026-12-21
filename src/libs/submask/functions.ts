@@ -43,7 +43,8 @@ export function getSizeFromCidr<T extends AddressVersions>(
   const { totalBits } = ADDRESS_VERSIONS[version];
   const uIntTotalBits = toUint(version, totalBits);
   const uIntCidr = toUint(version, cidr);
-  return (toUint(version, 2) ** (uIntTotalBits - uIntCidr)) as NumberTypeForVersion<T>;
+  return (toUint(version, 2) **
+    (uIntTotalBits - uIntCidr)) as NumberTypeForVersion<T>;
 }
 
 /**

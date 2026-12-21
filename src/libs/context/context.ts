@@ -186,10 +186,15 @@ export abstract class Context<Version extends AddressVersions> {
   abstract next(cidr: number): ContextTypeForVersion<Version>;
   abstract next(bigint: bigint): ContextTypeForVersion<Version>;
   abstract next(submask: string): ContextTypeForVersion<Version>;
-  abstract next(submask: SubmaskTypeForVersion<Version>): ContextTypeForVersion<Version>;
-  abstract next(array: number[] | AddressArrayForVersion<Version>): ContextTypeForVersion<Version>;
-  abstract next(arg?: SubmaskContainerForVersion<Version>): ContextTypeForVersion<Version>;
-
+  abstract next(
+    submask: SubmaskTypeForVersion<Version>,
+  ): ContextTypeForVersion<Version>;
+  abstract next(
+    array: number[] | AddressArrayForVersion<Version>,
+  ): ContextTypeForVersion<Version>;
+  abstract next(
+    arg?: SubmaskContainerForVersion<Version>,
+  ): ContextTypeForVersion<Version>;
 
   abstract nextAddress(host?: boolean): this;
 
@@ -214,7 +219,13 @@ export abstract class Context<Version extends AddressVersions> {
   abstract prev(cidr: number): ContextTypeForVersion<Version>;
   abstract prev(bigint: bigint): ContextTypeForVersion<Version>;
   abstract prev(submask: string): ContextTypeForVersion<Version>;
-  abstract prev(submask: SubmaskTypeForVersion<Version>): ContextTypeForVersion<Version>;
-  abstract prev(array: number[] | AddressArrayForVersion<Version>): ContextTypeForVersion<Version>;
-  abstract prev(arg?: SubmaskContainerForVersion<Version>): ContextTypeForVersion<Version>;
+  abstract prev(
+    submask: SubmaskTypeForVersion<Version>,
+  ): ContextTypeForVersion<Version>;
+  abstract prev(
+    array: number[] | AddressArrayForVersion<Version>,
+  ): ContextTypeForVersion<Version>;
+  abstract prev(
+    arg?: SubmaskContainerForVersion<Version>,
+  ): ContextTypeForVersion<Version>;
 }

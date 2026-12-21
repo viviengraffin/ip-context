@@ -3,13 +3,14 @@ import { memoize } from "../decorators/memoize.ts";
 import { nextAddressInContext } from "../functions/buildAddresses.ts";
 import { next, prev } from "../functions/buildContexts.ts";
 import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
-import {
-  extractCidrFromString,
-} from "../functions/parsing.ts";
+import { extractCidrFromString } from "../functions/parsing.ts";
 import { IPv4Address } from "../ipaddress/index.ts";
 import { IPv4Submask } from "../submask/index.ts";
 import type { IPv4AddressClasses } from "../types/address.ts";
-import type { IPv4AddressContainer, IPv4SubmaskContainer } from "../types/containers.ts";
+import type {
+  IPv4AddressContainer,
+  IPv4SubmaskContainer,
+} from "../types/containers.ts";
 import { Context } from "./context.ts";
 import { calculateLastAddress } from "./functions.ts";
 
@@ -117,7 +118,7 @@ export class IPv4Context extends Context<4> {
   next(cidr: number): IPv4Context;
   /**
    * Returns the next IPv4 subnet in sequence using the bigint representation.
-   * 
+   *
    * @param bigint - The subnet mask in bigint representation
    * @returns The next IPv4 context.
    */
@@ -161,7 +162,13 @@ export class IPv4Context extends Context<4> {
    * @returns The next IPv4 context with a subnet mask sized for the specified number of hosts.
    */
   nextWithHosts(hosts: number): IPv4Context {
-    return next(4, IPv4Context, this, this.broadcast, IPv4Submask.fromHosts(hosts));
+    return next(
+      4,
+      IPv4Context,
+      this,
+      this.broadcast,
+      IPv4Submask.fromHosts(hosts),
+    );
   }
 
   /**
@@ -198,7 +205,7 @@ export class IPv4Context extends Context<4> {
   prev(cidr: number): IPv4Context;
   /**
    * Returns the previous IPv4 subnet in sequence using the specified subnet mask in bigint representation
-   * 
+   *
    * @param bigint - The subnet mask in bigint representation
    * @returns The previous IPv4 context.
    */
@@ -242,6 +249,12 @@ export class IPv4Context extends Context<4> {
    * @returns The previous IPv4 context with a subnet mask sized for the specified number of hosts.
    */
   prevWithHosts(hosts: number): IPv4Context {
-    return prev(4, IPv4Context, this, this.network, IPv4Submask.fromHosts(hosts));
+    return prev(
+      4,
+      IPv4Context,
+      this,
+      this.network,
+      IPv4Submask.fromHosts(hosts),
+    );
   }
 }
