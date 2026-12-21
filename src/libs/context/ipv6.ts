@@ -105,8 +105,7 @@ export class IPv6Context extends Context<6> {
    * @returns The next IPv6 context with a subnet mask sized for the specified number of hosts.
    */
   nextWithHosts(hosts: bigint): IPv6Context {
-    const { submask } = generateSubmaskFromHosts(6, hosts);
-    return next(6, IPv6Context, this, this.lastHost, new IPv6Submask(submask));
+    return next(6, IPv6Context, this, this.lastHost, IPv6Submask.fromHosts(hosts));
   }
 
   /**
@@ -175,7 +174,6 @@ export class IPv6Context extends Context<6> {
    * @returns The previous IPv6 context with a subnet mask sized for the specified number of hosts.
    */
   prevWithHosts(hosts: bigint): IPv6Context {
-    const { submask } = generateSubmaskFromHosts(6, hosts);
-    return prev(6, IPv6Context, this, this.network, new IPv6Submask(submask));
+    return prev(6, IPv6Context, this, this.network, IPv6Submask.fromHosts(hosts));
   }
 }
