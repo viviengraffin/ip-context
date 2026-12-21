@@ -205,7 +205,7 @@ export class IPv4Context extends Context<4> {
    * @param bigint - The subnet mask in bigint representation
    * @returns The previous IPv4 context.
    */
-  prev(bigint: number): IPv4Context;
+  prev(bigint: bigint): IPv4Context;
   /**
    * Returns the previous IPv4 subnet in sequence using the specified subnet mask.
    *
