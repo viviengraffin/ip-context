@@ -5,7 +5,6 @@ import { next, prev } from "../functions/buildContexts.ts";
 import { getIPv4Address, getIPv4Submask } from "../functions/containers.ts";
 import {
   extractCidrFromString,
-  parseIPv4Address,
 } from "../functions/parsing.ts";
 import { IPv4Address } from "../ipaddress/index.ts";
 import { IPv4Submask } from "../submask/index.ts";

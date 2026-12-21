@@ -4,7 +4,6 @@ import { next, prev } from "../functions/buildContexts.ts";
 import { getIPv6Submask } from "../functions/containers.ts";
 import { extractCidrFromString } from "../functions/parsing.ts";
 import { IPv6Address } from "../ipaddress/index.ts";
-import { generateSubmaskFromHosts } from "../submask/functions.ts";
 import { IPv6Submask } from "../submask/index.ts";
 import type { IPv6SubmaskContainer } from "../types/containers.ts";
 import { Context } from "./context.ts";

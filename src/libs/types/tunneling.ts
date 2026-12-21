@@ -1,7 +1,6 @@
 import type { IPv6Context } from "../context/index.ts";
 import type { SixToFour } from "../tunneling/6to4.ts";
 import type { Mapped } from "../tunneling/mapped.ts";
-import type { NAT64 } from "../tunneling/nat64.ts";
 import type { Teredo } from "../tunneling/teredo.ts";
 import type { IPv4AddressContainer } from "./containers.ts";
 

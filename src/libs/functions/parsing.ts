@@ -2,8 +2,6 @@ import {
   BINARY_REGEX,
   HEX_REGEX,
   INT_REGEX,
-  IPv4_ITEM_REGEX,
-  IPv6_ITEM_REGEX,
   URL_IPv4_REGEXP,
   URL_IPv6_REGEXP,
   URL_REGEXP_DELETE_HOOKS,
@@ -13,8 +11,6 @@ import { IPv4Address, IPv6Address } from "../ipaddress/index.ts";
 import type {
   AddressVersions,
   ExtractCidrFromStringResult,
-  NumberConstructorForVersion,
-  NumberTypeForVersion,
 } from "../types/address.ts";
 import type {
   NumberConstructors,

@@ -10,7 +10,7 @@ export function hexStringToUint<T extends AddressVersions>(
   version: T,
   hexString: string,
 ): NumberTypeForVersion<T> {
-  const { totalBits, numberConstructor, uintLimit } = ADDRESS_VERSIONS[version];
+  const { totalBits, numberConstructor } = ADDRESS_VERSIONS[version];
   const incorrectBinaryStringError = (_value?: any): never => {
     throw new IncorrectAddressError({
       type: "incorrect-binary-string",
