@@ -1,18 +1,12 @@
 {
   "$schema": "https://jsr.io/schema/config-file.v1.json",
   "name": "@viviengraffin/ip-context",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "license": "MIT",
   "exports": {
     ".": "./src/main.ts"
   },
   "publish": {
-    "include": [
-      "src/",
-      "README.md",
-      "LICENSE",
-      "jsr.json",
-      "package.json"
-    ]
+    "include": ["src/", "README.md", "LICENSE", "jsr.json", "package.json"]
   }
 }
