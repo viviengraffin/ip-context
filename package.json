@@ -22,8 +22,8 @@
     "jsr": "^0.16.1",
     "mitata": "^1.0.34",
     "vitest": "^5.1.2",
-    "zshy": "^0.9.0",
-    "typescript": "^7"
+    "zshy": "^0.8",
+    "typescript": "^6"
   },
   "scripts": {
     "test": "vitest run",
@@ -42,12 +42,13 @@
     "README.md",
     "LICENSE"
   ],
-  "main": "./dist/main.js",
-  "types": "./dist/main.d.ts",
+  "main": "./dist/main.cjs",
+  "types": "./dist/main.d.cts",
   "exports": {
     ".": {
-      "types": "./dist/main.d.ts",
-      "default": "./dist/main.js"
+      "types": "./dist/main.d.cts",
+      "import": "./dist/main.js",
+      "require": "./dist/main.cjs"
     }
   }
 }

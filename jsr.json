@@ -7,6 +7,12 @@
     ".": "./src/main.ts"
   },
   "publish": {
-    "include": ["src/", "README.md", "LICENSE", "jsr.json", "package.json"]
+    "include": [
+      "src/",
+      "README.md",
+      "LICENSE",
+      "jsr.json",
+      "package.json"
+    ]
   }
 }
